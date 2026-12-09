@@ -129,3 +129,115 @@ function enhanceCalculator(shell) {
   for(const field of fields){const value=params.get('bc_'+field.id);if(value===null||value.length>80)continue;if(field.tagName==='SELECT'&&![...field.options].some(o=>o.value===value))continue;if(field.type==='number'&&(!Number.isFinite(Number(value))||value.trim()===''))continue;field.value=value;restored=true;}
   if(restored){if(standard&&el('price')?.value){const cost=inputs.querySelector('.cost-field-group');if(cost)cost.style.display='';}action?.click();}
 }
+
+/* ---- 2026-12 audit enhancements: defaults, instant calc, GA events, next-step links ---- */
+(function () {
+  'use strict';
+  function gaEvent(name) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, { page_path: location.pathname }); } catch (e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.querySelector('.calc-wrap') || document.querySelector('#calculator');
+    var isCalcPage = /\/calculators\//.test(location.pathname) || location.pathname === '/';
+    if (!wrap || !isCalcPage) return;
+    var params = new URLSearchParams(location.search);
+    var hasCarried = [...params.keys()].some(function (k) { return k.indexOf('bc_') === 0; });
+    var byId = function (id) { return document.getElementById(id); };
+    var calcButton = byId('calcBtn') || wrap.querySelector('.calc-btn-primary, .calc-btn');
+    var usedFired = false;
+    function fireUsed() { if (!usedFired) { usedFired = true; gaEvent('calculator_used'); } }
+
+    /* Prefilled example defaults (standard dimension calculators only) */
+    var L = byId('length'), W = byId('width'), T = byId('thickness');
+    if (L && W && T && !hasCarried && !L.value && !W.value && !T.value) {
+      var lu = byId('lengthUnit'), tu = byId('thicknessUnit');
+      L.value = (lu && lu.value === 'ft') ? 33 : 10;
+      W.value = (byId('widthUnit') && byId('widthUnit').value === 'ft') ? 10 : 3;
+      T.value = (tu && tu.value === 'in') ? 2 : 50;
+      L.dataset.exampleDefault = W.dataset.exampleDefault = T.dataset.exampleDefault = '1';
+      if (calcButton) setTimeout(function () { calcButton.click(); }, 60);
+    }
+
+    /* Instant recalculation on input (button keeps working too) */
+    var timer = null;
+    wrap.addEventListener('input', function (e) {
+      if (!e.target.matches('input, select')) return;
+      fireUsed();
+      if (!L || !W || !T) return; /* road/tack/measurement keep their own flow */
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (calcButton && Number(L.value) > 0 && Number(W.value) > 0 && Number(T.value) > 0) calcButton.click();
+      }, 300);
+    });
+    if (calcButton) calcButton.addEventListener('click', function () {
+      /* Only count deliberate clicks after load, not the auto example run */
+      if (document.hasFocus && performance.now() > 1500) fireUsed();
+    });
+
+    /* GA: result copied (shared copy buttons + legacy summary button) */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-do="copy"], #btnCopySummary');
+      if (b) gaEvent('result_copied');
+    });
+
+    /* Next-step related calculators, carrying the user's numbers */
+    var NEXT = [
+      ['asphalt-tonnage', [['Price this tonnage', '/calculators/asphalt-cost-calculator/'], ['Add tack coat', '/calculators/tack-coat-calculator/'], ['Split binder & aggregate', '/calculators/asphalt-material-calculator/']]],
+      ['asphalt-cost', [['Check the tonnage first', '/calculators/asphalt-tonnage-calculator/'], ['Add tack coat', '/calculators/tack-coat-calculator/'], ['Driveway cost guide', '/blog/asphalt-driveway-cost-calculator/']]],
+      ['bitumen-square-meters', [['Price this area', '/calculators/asphalt-cost-calculator/'], ['Tonnage from dimensions', '/calculators/asphalt-tonnage-calculator/'], ['Asphalt density guide', '/blog/asphalt-density-guide/']]],
+      ['square-feet-to-tons', [['Price this area', '/calculators/asphalt-cost-calculator/'], ['Tonnage from dimensions', '/calculators/asphalt-tonnage-calculator/']]],
+      ['road-asphalt', [['Material cost calculator', '/calculators/asphalt-cost-calculator/'], ['Tonnage calculator', '/calculators/asphalt-tonnage-calculator/'], ['Tack coat for the next layer', '/calculators/tack-coat-calculator/']]],
+      ['tack-coat', [['Asphalt tonnage', '/calculators/asphalt-tonnage-calculator/'], ['Material cost', '/calculators/asphalt-cost-calculator/'], ['Prime vs tack coat guide', '/blog/prime-coat-vs-tack-coat/']]],
+      ['asphalt-millings', [['Hot-mix tonnage instead', '/calculators/asphalt-tonnage-calculator/'], ['Price the job', '/calculators/asphalt-cost-calculator/']]],
+      ['asphalt-measurement', [['Tonnage calculator', '/calculators/asphalt-tonnage-calculator/'], ['m² to tonnes', '/calculators/bitumen-square-meters-calculator/'], ['Density guide', '/blog/asphalt-density-guide/']]],
+      ['asphalt-thickness', [['Tonnage at this thickness', '/calculators/asphalt-tonnage-calculator/'], ['Thickness guide', '/blog/asphalt-thickness-guide/']]]
+    ];
+    var links = null;
+    for (var i = 0; i < NEXT.length; i++) {
+      if (location.pathname.indexOf(NEXT[i][0]) !== -1) { links = NEXT[i][1]; break; }
+    }
+    if (!links) links = [['Asphalt tonnage', '/calculators/asphalt-tonnage-calculator/'],
+                         ['Material cost', '/calculators/asphalt-cost-calculator/'],
+                         ['Tack coat', '/calculators/tack-coat-calculator/']];
+    links = links.filter(function (l) { return location.pathname.indexOf(l[1]) === -1; }).slice(0, 3);
+    if (!links.length) return;
+
+    var style = document.createElement('style');
+    style.textContent = '.bc-next{margin:1.25rem 0;padding:1rem;border:1px solid var(--border,#e2e8f0);border-radius:14px;background:var(--surface,#fff)}'
+      + '.bc-next h2{font-size:1.05rem;margin:0 0 .35rem}.bc-next p{margin:0 0 .75rem;font-size:.92rem;opacity:.85}'
+      + '.bc-next-links{display:flex;flex-wrap:wrap;gap:.5rem}'
+      + '.bc-next-links a{flex:1 1 160px;text-align:center;padding:.7rem .8rem;border-radius:10px;border:1px solid var(--gold,#f59e0b);color:inherit;text-decoration:none;font-weight:600}'
+      + '.bc-next-links a:hover{background:var(--gold-50,#fffbeb)}'
+      + '@media(max-width:640px){.bc-next-links a{flex:1 1 100%}}';
+    document.head.appendChild(style);
+
+    var box = document.createElement('nav');
+    box.className = 'bc-next';
+    box.setAttribute('aria-label', 'Next step calculators');
+    box.innerHTML = '<h2>Next step</h2><p>Your numbers carry over to these calculators.</p><div class="bc-next-links">'
+      + links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + ' →</a>'; }).join('') + '</div>';
+    var results = wrap.querySelector('.calc-results');
+    if (results && results.parentNode) results.parentNode.insertBefore(box, results.nextSibling);
+    else wrap.appendChild(box);
+
+    /* Map current inputs onto target calculator field ids */
+    var FIELD_MAP = { length: ['length', 'tackLength', 'roadLength'], width: ['width', 'tackWidth'],
+      thickness: ['thickness', 'surfaceThick'], density: ['density', 'roadDensity'],
+      bitumenContent: ['bitumenContent', 'roadBitumen'], price: ['price', 'roadPrice', 'tackPrice'],
+      roadLength: ['length'], surfaceThick: ['thickness'], roadDensity: ['density'],
+      roadBitumen: ['bitumenContent'], roadPrice: ['price'],
+      tackLength: ['length'], tackWidth: ['width'], tackPrice: ['price'] };
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return;
+      var url = new URL(a.getAttribute('href'), location.origin);
+      Object.keys(FIELD_MAP).forEach(function (srcId) {
+        var el = byId(srcId);
+        if (!el || el.value === '' || el.dataset.exampleDefault) return;
+        FIELD_MAP[srcId].forEach(function (dstId) { url.searchParams.set('bc_' + dstId, el.value); });
+        var unit = byId(srcId + 'Unit');
+        if (unit && unit.value) url.searchParams.set('bc_' + srcId + 'Unit', unit.value);
+      });
+      a.href = url.pathname + url.search;
+    });
+  });
+})();

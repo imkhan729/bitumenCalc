@@ -1,1 +1,2 @@
-google.com, pub-6438644207209483, DIRECT, f08c47fec0942fa0
+# ads.txt is served by Mediavine Journey via the .htaccess 301 redirect to adstxt.journeymv.com
+# Do not add ad network lines here.

@@ -640,31 +640,6 @@ window.downloadPdfReport = downloadPdfReport;
 window.initPrintReport = initPrintReport;
 
 
-function scheduleAds() {
-  const loadAds = () => {
-    if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
-    const script = document.createElement('script');
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    script.dataset.adsbygoogleLoader = 'true';
-    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6438644207209483';
-    document.head.appendChild(script);
-  };
-
-  const deferLoad = () => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(loadAds, { timeout: 3500 });
-    } else {
-      window.setTimeout(loadAds, 2500);
-    }
-  };
-
-  if (document.readyState === 'complete') {
-    deferLoad();
-  } else {
-    window.addEventListener('load', deferLoad, { once: true });
-  }
-}
 
 function initNav() {
   const toggle = document.getElementById('navToggle');
