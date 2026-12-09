@@ -11,8 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   const search=document.getElementById('calculatorDirectorySearch');
   if(search){
-    const status=document.createElement('p');status.className='filter-status';status.setAttribute('role','status');search.closest('.directory-controls').append(status);
-    const update=()=>{document.querySelectorAll('.directory-group').forEach(group=>group.hidden=!group.querySelector('.dir-card:not([hidden])'));const count=document.querySelectorAll('.dir-card:not([hidden])').length;status.textContent=count?`${count} calculators found`:'No matching calculators. Try a different term or select All.';};
+    let status=document.getElementById('directoryResultsCount');
+    if(!status){status=document.createElement('p');status.className='filter-status';status.setAttribute('role','status');search.closest('.directory-controls').append(status);}
+    const update=()=>{document.querySelectorAll('.directory-group').forEach(group=>group.hidden=!group.querySelector('.dir-card:not([hidden])'));const count=document.querySelectorAll('.dir-card:not([hidden])').length;const label=count?(count===28?'Showing all 28 calculators':`${count} calculators found`):'No matching calculators. Try a different term or select All.';const span=status.querySelector('span:last-child');if(span)span.textContent=label;else status.textContent=label;};
     search.addEventListener('input',update);document.querySelectorAll('.directory-chip').forEach(b=>b.addEventListener('click',update)); update();
   }
   document.querySelectorAll('.article-toc').forEach(toc=>{
@@ -46,17 +47,6 @@ function enhancePresentation(){
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
     });
     menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));
-  });
-  document.querySelectorAll('.calc-wrap').forEach((shell,index)=>{
-    const tabs=shell.querySelectorAll('.calc-tab'),cost=shell.querySelector('.cost-field-group');
-    if(tabs.length!==2||!cost)return;
-    const label=document.createElement('label');label.className='cost-switch';
-    const toggle=document.createElement('input');toggle.type='checkbox';toggle.id='includeCost-'+index;
-    toggle.checked=tabs[1].classList.contains('active');label.append(toggle,document.createTextNode('Include Cost Estimate'));
-    cost.id=cost.id||'costFields-'+index;toggle.setAttribute('aria-controls',cost.id);
-    tabs[0].parentElement.classList.add('enhanced-cost-tabs');tabs[0].parentElement.after(label);
-    toggle.addEventListener('change',()=>tabs[toggle.checked?1:0].click());
-    tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{toggle.checked=i===1;toggle.setAttribute('aria-expanded',String(toggle.checked));}));
   });
   document.querySelectorAll('.table-tabs-wrap').forEach((wrap,index)=>{
     const tabs=[...wrap.querySelectorAll('.table-tab')],panels=[...wrap.querySelectorAll('.table-panel')];
@@ -202,20 +192,11 @@ function enhanceCalculator(shell) {
     links = links.filter(function (l) { return location.pathname.indexOf(l[1]) === -1; }).slice(0, 3);
     if (!links.length) return;
 
-    var style = document.createElement('style');
-    style.textContent = '.bc-next{margin:1.25rem 0;padding:1rem;border:1px solid var(--border,#e2e8f0);border-radius:14px;background:var(--surface,#fff)}'
-      + '.bc-next h2{font-size:1.05rem;margin:0 0 .35rem}.bc-next p{margin:0 0 .75rem;font-size:.92rem;opacity:.85}'
-      + '.bc-next-links{display:flex;flex-wrap:wrap;gap:.5rem}'
-      + '.bc-next-links a{flex:1 1 160px;text-align:center;padding:.7rem .8rem;border-radius:10px;border:1px solid var(--gold,#f59e0b);color:inherit;text-decoration:none;font-weight:600}'
-      + '.bc-next-links a:hover{background:var(--gold-50,#fffbeb)}'
-      + '@media(max-width:640px){.bc-next-links a{flex:1 1 100%}}';
-    document.head.appendChild(style);
-
     var box = document.createElement('nav');
-    box.className = 'bc-next';
+    box.className = 'bc-next next-steps';
     box.setAttribute('aria-label', 'Next step calculators');
     box.innerHTML = '<h2>Next step</h2><p>Your numbers carry over to these calculators.</p><div class="bc-next-links">'
-      + links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + ' →</a>'; }).join('') + '</div>';
+      + links.map(function (l) { return '<a class="next-step-link" href="' + l[1] + '"><span>' + l[0] + '</span></a>'; }).join('') + '</div>';
     var results = wrap.querySelector('.calc-results');
     if (results && results.parentNode) results.parentNode.insertBefore(box, results.nextSibling);
     else wrap.appendChild(box);

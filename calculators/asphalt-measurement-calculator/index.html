@@ -163,7 +163,7 @@
 </script>
 
 <link as="script" href="/js/app.min.js?v=20261209b" rel="preload"/>
-<script defer="" src="/js/product.js?v=20261209b"></script>
+<script defer="" src="/js/product.js?v=20261209c"></script>
 
 
 
@@ -226,7 +226,7 @@
 
 
 
-<link rel="stylesheet" href="/css/site.min.css?v=20260928">
+<link rel="stylesheet" href="/css/site.min.css?v=20261209c">
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
@@ -289,16 +289,7 @@
 <section class="calc-section" id="calculator">
   <div class="container">
     <!-- Quick Answer / AEO Direct Definition Block -->
-    <div class="answer-summary" style="border-radius: 8px; margin-bottom: 2rem;">
-      <strong>Quick Answer:</strong> Civil pavement estimating requires converting between imperial and metric standards. Key exact factors:
-      <ul style="margin: 0.5rem 0 0.5rem 1.25rem; padding: 0;">
-        <li><strong>Area:</strong> 1 m² = 10.7639 sq ft | 1 sq yd = 9 sq ft = 0.8361 m²</li>
-        <li><strong>Thickness:</strong> 1 inch = 25.4 mm | 2 inches = 50.8 mm | 3 inches = 76.2 mm</li>
-        <li><strong>Weight:</strong> 1 metric tonne = 2,204.6 lb = 1.1023 US short tons | 1 short ton = 2,000 lb = 0.9072 tonnes</li>
-        <li><strong>Density:</strong> 145 lb/ft³ = 2,322.7 kg/m³ = 2.323 t/m³</li>
-      </ul>
-      Use the multi-unit conversion modules below to convert project dimensions and material quantities seamlessly.
-    </div>
+    
     
     <div class="calc-exact-container has-results" id="calcResults">
       
@@ -341,14 +332,12 @@
           </div>
         </div>
 
-        <div class="calc-engine-badge">
-          <span class="engine-dot"></span>
-          <span>Metrology Engine v2.4</span>
-        </div>
+        
       </div>
 
       <!-- ACTIVE MATHEMATICAL FORMULA CARD -->
-      <div class="calc-formula-card">
+      <details class="formula-details"><summary>Show the formula</summary>
+<div class="calc-formula-card">
         <div class="calc-formula-card-header">
           <div class="calc-tile-icon blue">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -375,6 +364,7 @@
 
           </div>
       </div>
+</details>
 
       <!-- MAIN 2-COLUMN SUITE: INPUTS (LEFT) & RESULTS HUD (RIGHT) -->
       <div class="calc-two-col-layout">
@@ -602,22 +592,7 @@
                 <div class="hud-hero-sub" id="measHeroSub">Converted across international engineering standards</div>
               </div>
 
-              <div class="hud-hero-watermark">
-                <div class="watermark-stack">
-                  <div class="watermark-text">
-                    BUILD<br/>BETTER<br/>ROADS
-                  </div>
-                  <svg width="130" height="70" viewBox="0 0 140 75" fill="none">
-                    <polygon points="15,46 45,16 75,46" fill="#FDE68A" opacity="0.6"/>
-                    <polygon points="50,48 78,12 108,48" fill="#FDE68A" opacity="0.8"/>
-                    <path d="M12 52 L68 52 L64 34 L18 34 Z" fill="#FBBF24" opacity="0.85"/>
-                    <path d="M72 52 L100 52 L100 36 L88 36 L82 42 L72 42 Z" fill="#F59E0B" opacity="0.9"/>
-                    <circle cx="28" cy="56" r="6.5" fill="#D97706"/>
-                    <circle cx="48" cy="56" r="6.5" fill="#D97706"/>
-                    <circle cx="88" cy="56" r="6.5" fill="#D97706"/>
-                  </svg>
-                </div>
-              </div>
+              
             </div>
 
             <!-- Dynamic Bento Grid of Converted Values -->
@@ -712,6 +687,17 @@
       </div>
 
     </div>
+    <div style="margin-top:2rem;"><div class="answer-summary" style="border-radius: 8px; margin-bottom: 2rem;">
+      <strong>Quick Answer:</strong> Civil pavement estimating requires converting between imperial and metric standards. Key exact factors:
+      <ul style="margin: 0.5rem 0 0.5rem 1.25rem; padding: 0;">
+        <li><strong>Area:</strong> 1 m² = 10.7639 sq ft | 1 sq yd = 9 sq ft = 0.8361 m²</li>
+        <li><strong>Thickness:</strong> 1 inch = 25.4 mm | 2 inches = 50.8 mm | 3 inches = 76.2 mm</li>
+        <li><strong>Weight:</strong> 1 metric tonne = 2,204.6 lb = 1.1023 US short tons | 1 short ton = 2,000 lb = 0.9072 tonnes</li>
+        <li><strong>Density:</strong> 145 lb/ft³ = 2,322.7 kg/m³ = 2.323 t/m³</li>
+      </ul>
+      Use the multi-unit conversion modules below to convert project dimensions and material quantities seamlessly.
+    </div></div>
+
   </div>
 </section>
 <div class="calc-toast-notification" id="calcToast"></div>
@@ -1324,7 +1310,11 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="container container-sm"><p><em>Last updated December 2026. Core formula: tonnes = length × width × compacted thickness × density ÷ 1,000. Default densities and binder contents follow published mix-design practice (Asphalt Institute MS-2; density testing per ASTM D2726 / AASHTO T166). Confirm against your project specification before ordering.</em></p></div>
 </main>
 <!-- SHARED FOOTER -->
-<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="nav-logo" href="/"><span class="nav-logo-icon">B</span><span class="nav-logo-text">Bitumen<span>Calc</span></span></a><p>Practical pavement estimates.<br/>Clear inputs. Transparent formulas.</p><a href="/editorial-policy/">How we check our calculations →</a></div><div class="footer-col"><p class="footer-label">Popular calculators</p><ul><li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt tonnage</a></li><li><a href="/calculators/asphalt-cost-calculator/">Project cost</a></li><li><a href="/calculators/road-asphalt-calculator/">Road quantity</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div class="footer-col"><p class="footer-label">Resources</p><ul><li><a href="/blog/">Engineering guides</a></li><li><a href="/blog/asphalt-density-guide/">Density reference</a></li><li><a href="/blog/asphalt-thickness-guide/">Thickness guide</a></li><li><a href="/authors/jimmy/">Author</a></li></ul></div><div class="footer-col"><p class="footer-label">BitumenCalc</p><ul><li><a href="/about-us/">About us</a></li><li><a href="/contact-us/">Contact</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/disclaimer/">Calculator limitations</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 BitumenCalc</p><div class="footer-bottom-links"><a href="/privacy-policy/">Privacy</a><a href="/terms-and-conditions/">Terms</a><a href="#" onclick="if(window.bcOpenConsent){window.bcOpenConsent();}return false;">Cookie Preferences</a></div></div></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="nav-logo" href="/"><span class="nav-logo-icon">B</span><span class="nav-logo-text">Bitumen<span>Calc</span></span></a><p>Practical pavement estimates.<br/>Clear inputs. Transparent formulas.</p><a href="/editorial-policy/">How we check our calculations →</a></div><div class="footer-col"><p class="footer-label">Popular calculators</p><ul><li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt tonnage</a></li><li><a href="/calculators/asphalt-cost-calculator/">Project cost</a></li><li><a href="/calculators/road-asphalt-calculator/">Road quantity</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div class="footer-col"><p class="footer-label">Resources</p><ul><li><a href="/blog/">Engineering guides</a></li><li><a href="/blog/asphalt-density-guide/">Density reference</a></li><li><a href="/blog/asphalt-thickness-guide/">Thickness guide</a></li><li><a href="/authors/jimmy/">Author</a></li></ul></div><div class="footer-col"><p class="footer-label">BitumenCalc</p><ul><li><a href="/about-us/">About us</a></li><li><a href="/contact-us/">Contact</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/disclaimer/">Calculator limitations</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 BitumenCalc</p><div class="footer-bottom-links">
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-and-conditions/">Terms</a>
+        <a href="#" onclick="if(window.bcOpenConsent){window.bcOpenConsent();}return false;">Cookie Preferences</a>
+      </div></div></div></footer>
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop">↑</button>
 <script src="/js/app.min.js?v=20261209b"></script>
 </body>

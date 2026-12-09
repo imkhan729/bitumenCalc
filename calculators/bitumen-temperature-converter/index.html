@@ -163,7 +163,7 @@
 </script>
 
 <link as="script" href="/js/app.min.js?v=20261209b" rel="preload"/>
-<script defer="" src="/js/product.js?v=20261209b"></script>
+<script defer="" src="/js/product.js?v=20261209c"></script>
 
 
 
@@ -226,7 +226,7 @@
 
 
 
-<link rel="stylesheet" href="/css/site.min.css?v=20260928">
+<link rel="stylesheet" href="/css/site.min.css?v=20261209c">
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
@@ -292,15 +292,7 @@
   <div class="container">
 
     <!-- Quick Answer / AEO Direct Definition Block -->
-    <div class="answer-summary" style="border-radius: 8px; margin-bottom: 2rem;">
-      <strong>Quick Answer:</strong> Bitumen handling, mixing, and compaction temperatures (Asphalt Institute MS-2 / ASTM D6926):
-      <ul style="margin: 0.5rem 0 0.5rem 1.25rem; padding: 0;">
-        <li><strong>Plant Mixing Temperature:</strong> Typically <strong>150°C to 165°C (300°F–330°F)</strong> for standard 60/70 or PG 64-22; up to <strong>175°C (350°F)</strong> for polymer-modified bitumen (PMB).</li>
-        <li><strong>Breakdown Rolling:</strong> Optimal initial compaction occurs between <strong>135°C and 150°C (275°F–300°F)</strong>.</li>
-        <li><strong>Cessation Temperature:</strong> Compaction rolling must cease when the mat cools to <strong>80°C to 85°C (175°F–185°F)</strong>, after which further roller passes can crush aggregate without increasing density.</li>
-      </ul>
-      Use the converter below to convert temperatures between °C and °F and inspect viscosity bands across standard paving grades.
-    </div>
+    
 
     
     <div class="calc-exact-container has-results" id="calcResults">
@@ -318,14 +310,12 @@
           </div>
         </div>
 
-        <div class="calc-engine-badge">
-          <span class="engine-dot"></span>
-          <span>ASTM D4311 Engine v2.4</span>
-        </div>
+        
       </div>
 
       <!-- ACTIVE MATHEMATICAL FORMULA CARD -->
-      <div class="calc-formula-card">
+      <details class="formula-details"><summary>Show the formula</summary>
+<div class="calc-formula-card">
         <div class="calc-formula-card-header">
           <div class="calc-tile-icon blue">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -352,6 +342,7 @@
 
           </div>
       </div>
+</details>
 
       <!-- MAIN 2-COLUMN SUITE: INPUTS (LEFT) & RESULTS HUD (RIGHT) -->
       <div class="calc-two-col-layout">
@@ -472,22 +463,7 @@
                 <div class="hud-hero-sub" id="tempHeroSub">248–320°F (Breakdown roller pass)</div>
               </div>
 
-              <div class="hud-hero-watermark">
-                <div class="watermark-stack">
-                  <div class="watermark-text">
-                    BUILD<br/>BETTER<br/>ROADS
-                  </div>
-                  <svg width="130" height="70" viewBox="0 0 140 75" fill="none">
-                    <polygon points="15,46 45,16 75,46" fill="#FDE68A" opacity="0.6"/>
-                    <polygon points="50,48 78,12 108,48" fill="#FDE68A" opacity="0.8"/>
-                    <path d="M12 52 L68 52 L64 34 L18 34 Z" fill="#FBBF24" opacity="0.85"/>
-                    <path d="M72 52 L100 52 L100 36 L88 36 L82 42 L72 42 Z" fill="#F59E0B" opacity="0.9"/>
-                    <circle cx="28" cy="56" r="6.5" fill="#D97706"/>
-                    <circle cx="48" cy="56" r="6.5" fill="#D97706"/>
-                    <circle cx="88" cy="56" r="6.5" fill="#D97706"/>
-                  </svg>
-                </div>
-              </div>
+              
             </div>
 
             <!-- 2x2 Bento Grid -->
@@ -596,6 +572,16 @@
       </div>
 
     </div>
+    <div style="margin-top:2rem;"><div class="answer-summary" style="border-radius: 8px; margin-bottom: 2rem;">
+      <strong>Quick Answer:</strong> Bitumen handling, mixing, and compaction temperatures (Asphalt Institute MS-2 / ASTM D6926):
+      <ul style="margin: 0.5rem 0 0.5rem 1.25rem; padding: 0;">
+        <li><strong>Plant Mixing Temperature:</strong> Typically <strong>150°C to 165°C (300°F–330°F)</strong> for standard 60/70 or PG 64-22; up to <strong>175°C (350°F)</strong> for polymer-modified bitumen (PMB).</li>
+        <li><strong>Breakdown Rolling:</strong> Optimal initial compaction occurs between <strong>135°C and 150°C (275°F–300°F)</strong>.</li>
+        <li><strong>Cessation Temperature:</strong> Compaction rolling must cease when the mat cools to <strong>80°C to 85°C (175°F–185°F)</strong>, after which further roller passes can crush aggregate without increasing density.</li>
+      </ul>
+      Use the converter below to convert temperatures between °C and °F and inspect viscosity bands across standard paving grades.
+    </div></div>
+
   </div>
 </section>
 <div class="calc-toast-notification" id="calcToast"></div>
@@ -962,7 +948,11 @@ document.addEventListener('DOMContentLoaded', () => {
 <section class="section section-alt seo-answer" id="temperature-answer"><div class="container container-sm"><h2 style="color:var(--text)">Convert bitumen temperature without changing its specification</h2><p>Use °F = (°C × 9/5) + 32, or °C = (°F − 32) × 5/9. For example, 150°C is 302°F, and 300°F is about 148.9°C. These are unit conversions, not recommended heating or application temperatures.</p><p>Follow the product data sheet and project specification for storage, mixing and application limits. Modified binders and emulsions can have different requirements. For volume-to-mass estimates, consult <a href="/blog/bitumen-density-volume-cargo-calculations/">bitumen density at the reference temperature</a>; a temperature converter does not correct tank volume for thermal expansion.</p></div></section>
 </main>
 <!-- SHARED FOOTER -->
-<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="nav-logo" href="/"><span class="nav-logo-icon">B</span><span class="nav-logo-text">Bitumen<span>Calc</span></span></a><p>Practical pavement estimates.<br/>Clear inputs. Transparent formulas.</p><a href="/editorial-policy/">How we check our calculations →</a></div><div class="footer-col"><p class="footer-label">Popular calculators</p><ul><li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt tonnage</a></li><li><a href="/calculators/asphalt-cost-calculator/">Project cost</a></li><li><a href="/calculators/road-asphalt-calculator/">Road quantity</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div class="footer-col"><p class="footer-label">Resources</p><ul><li><a href="/blog/">Engineering guides</a></li><li><a href="/blog/asphalt-density-guide/">Density reference</a></li><li><a href="/blog/asphalt-thickness-guide/">Thickness guide</a></li><li><a href="/authors/jimmy/">Author</a></li></ul></div><div class="footer-col"><p class="footer-label">BitumenCalc</p><ul><li><a href="/about-us/">About us</a></li><li><a href="/contact-us/">Contact</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/disclaimer/">Calculator limitations</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 BitumenCalc</p><div class="footer-bottom-links"><a href="/privacy-policy/">Privacy</a><a href="/terms-and-conditions/">Terms</a><a href="#" onclick="if(window.bcOpenConsent){window.bcOpenConsent();}return false;">Cookie Preferences</a></div></div></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="nav-logo" href="/"><span class="nav-logo-icon">B</span><span class="nav-logo-text">Bitumen<span>Calc</span></span></a><p>Practical pavement estimates.<br/>Clear inputs. Transparent formulas.</p><a href="/editorial-policy/">How we check our calculations →</a></div><div class="footer-col"><p class="footer-label">Popular calculators</p><ul><li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt tonnage</a></li><li><a href="/calculators/asphalt-cost-calculator/">Project cost</a></li><li><a href="/calculators/road-asphalt-calculator/">Road quantity</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div class="footer-col"><p class="footer-label">Resources</p><ul><li><a href="/blog/">Engineering guides</a></li><li><a href="/blog/asphalt-density-guide/">Density reference</a></li><li><a href="/blog/asphalt-thickness-guide/">Thickness guide</a></li><li><a href="/authors/jimmy/">Author</a></li></ul></div><div class="footer-col"><p class="footer-label">BitumenCalc</p><ul><li><a href="/about-us/">About us</a></li><li><a href="/contact-us/">Contact</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/disclaimer/">Calculator limitations</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 BitumenCalc</p><div class="footer-bottom-links">
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-and-conditions/">Terms</a>
+        <a href="#" onclick="if(window.bcOpenConsent){window.bcOpenConsent();}return false;">Cookie Preferences</a>
+      </div></div></div></footer>
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop">↑</button>
 <script src="/js/app.min.js?v=20261209b"></script>
 <script>
