@@ -1,0 +1,26 @@
+# BitumenCalc
+
+> Free bitumen and asphalt calculators for paving contractors, civil estimators and highway engineers. Core formula: tonnes = length × width × compacted thickness × density ÷ 1,000. At 50 mm thickness and 2,350 kg/m³, 1 tonne of asphalt covers 8.51 m².
+
+## Calculators
+- [Bitumen Calculator (home)](https://www.bitumencalc.com/): asphalt tonnage, binder and aggregate from dimensions.
+- [Asphalt Tonnage Calculator](https://www.bitumencalc.com/calculators/asphalt-tonnage-calculator/): how many tons of asphalt you need, with binder/aggregate split and truckloads.
+- [Asphalt Cost Calculator](https://www.bitumencalc.com/calculators/asphalt-cost-calculator/): asphalt price per tonne by country and paving quote estimator, material vs installed cost.
+- [Road Asphalt Calculator](https://www.bitumencalc.com/calculators/road-asphalt-calculator/): road tonnage and asphalt cost per km by lanes, shoulders and layers.
+- [Asphalt m² to Tonnes](https://www.bitumencalc.com/calculators/bitumen-square-meters-calculator/): square metres to tonnes; 1 tonne covers 8.51 m² at 50 mm.
+- [Square Feet to Tons](https://www.bitumencalc.com/calculators/square-feet-to-tons-calculator/): imperial area to short tons.
+- [Asphalt Millings Calculator](https://www.bitumencalc.com/calculators/asphalt-millings-calculator/): RAP millings tons, volume and coverage.
+- [Tack Coat Calculator](https://www.bitumencalc.com/calculators/tack-coat-calculator/): emulsion spray rate and litres.
+- [Asphalt Measurement Converter](https://www.bitumencalc.com/calculators/asphalt-measurement-calculator/): m²/ft², mm/inches, tonnes/short tons, kg/m³ to lb/ft³.
+- [All calculators](https://www.bitumencalc.com/calculators/)
+
+## Guides
+- [Asphalt Density Chart](https://www.bitumencalc.com/blog/asphalt-density-guide/): compacted HMA 2,300–2,400 kg/m³ (143.6–149.8 lb/ft³), density by mix type.
+- [Asphalt Binder Content](https://www.bitumencalc.com/blog/bitumen-content-asphalt-guide/): typically 4.5–6.5% by mix weight; calculation and test methods.
+- [Asphalt Thickness Guide](https://www.bitumencalc.com/blog/asphalt-thickness-guide/): driveways 65–75 mm, parking 75–100 mm, highways 100–200 mm in lifts.
+- [How Much Asphalt Do I Need](https://www.bitumencalc.com/blog/how-much-asphalt-do-i-need/)
+- [All guides](https://www.bitumencalc.com/blog/)
+
+## Notes
+- Estimates are for planning; confirm density, binder content and prices against the job mix formula and local supplier quotes.
+- Last updated December 2026.
