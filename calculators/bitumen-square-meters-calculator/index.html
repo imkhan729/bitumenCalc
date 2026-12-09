@@ -6,7 +6,7 @@
 <script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.scriptwrapper.com/tags/c5b39b48-6a5a-4003-a3a6-173ec79a19ae.js"></script>
 <meta charset="UTF-8" />
 <!-- Consent Mode v2 defaults - must execute before any Google tag -->
-<script src="/js/consent.js?v=2"></script>
+<script src="/js/consent.min.js?v=3"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GCYLRZ2PQK"></script>
 <script>
@@ -154,7 +154,7 @@
       "name": "How do I convert kg/m² to tonnes for an asphalt project?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some specifications express asphalt application rates in kg/m² (kilograms per square metre). To convert to total tonnes: multiply kg/m² by your total area in m², then divide by 1,000. Example: A spec calls for 115 kg/m² for a 50 mm dense-graded AC layer (at 2,300 kg/m³). For a 500 m² car park: 115 × 500 ÷ 1,000 = 57.5 tonnes . The kg/m² rate is simply density × thickness in metres: 2,300 × 0.050 = 115 kg/m². You can verify your calculator result by checking the implied kg/m² = total tonnes × 1,000 ÷ area."
+        "text": "Some specifications express asphalt application rates in kg/m² (kilograms per square metre). To convert to total tonnes: multiply kg/m² by your total area in m², then divide by 1,000. Example: A spec calls for 117.5 kg/m² for a 50 mm dense-graded AC layer (at 2,350 kg/m³). For a 500 m² car park: 117.5 × 500 ÷ 1,000 = 58.75 tonnes. The kg/m² rate is simply density × thickness in metres: 2,350 × 0.050 = 117.5 kg/m². You can verify your calculator result by checking the implied kg/m² = total tonnes × 1,000 ÷ area."
       }
     },
     {
@@ -238,7 +238,7 @@
                     <span class="info-icon">⚖️</span>
                     <div>
                         <strong style="color:var(--text);display:block;margin-bottom:.25rem;">Tonnes Output</strong>
-                        <p style="margin:0;font-size:.85rem;">Results shown in metric tonnes (t). Standard HMA: ~2300 kg/m³. 1 tonne = 1000 kg. Add 5–10% for compaction and wastage allowance.</p>
+                        <p style="margin:0;font-size:.85rem;">Results shown in metric tonnes (t). Standard HMA: ~2350 kg/m³. 1 tonne = 1000 kg. Add 5–10% for compaction and wastage allowance.</p>
                     </div>
                 </div>
             </div>
@@ -263,7 +263,7 @@
                     <button class="calc-tab active">Square Metres Calculator</button>
                 </div>
                 <div class="calc-body">
-                    <form class="calc-inputs" id="calcForm" onsubmit="return false;">
+                    <form class="calc-inputs" id="calcForm" data-bitcalc-engine onsubmit="return false;">
 
                         <div class="input-set">
                             <div class="input-set-title">Project Dimensions</div>
@@ -322,7 +322,7 @@
                             <div class="field">
                                 <label for="density">Mix Density</label>
                                 <div class="input-row">
-                                    <input type="number" id="density" value="2300" min="1000" max="3000" step="10" />
+                                    <input type="number" id="density" value="2350" min="1000" max="3000" step="10" />
                                     <select id="densityUnit" style="width:110px;">
                   <option value="kg/m3" selected>kg/m³</option>
                   <option value="t/m3">t/m³</option>
@@ -434,7 +434,7 @@
             <div class="section-header">
                 <div class="label">Reference</div>
                 <h2>Tonnes per 100 m²</h2>
-                <p>At standard density 2300 kg/m³. Add 5–10% for compaction and material wastage.</p>
+                <p>At standard density 2350 kg/m³. Add 5–10% for compaction and material wastage.</p>
             </div>
             <table class="ref-table">
                 <thead>
@@ -508,13 +508,13 @@
                 <div class="step-card">
                     <div class="step-num">2</div>
                     <h3>Multiply by Thickness &amp; Density</h3>
-                    <p>Convert thickness from mm to metres (÷ 1,000), multiply by area, then multiply by density and divide by 1,000 to convert kg to tonnes. At 50 mm and 2,300 kg/m³: 3,200 × 0.050 × 2,300 ÷ 1,000 = <strong>368 tonnes</strong>. Add 7% waste
-                        = order <strong>394 tonnes</strong>.</p>
+                    <p>Convert thickness from mm to metres (÷ 1,000), multiply by area, then multiply by density and divide by 1,000 to convert kg to tonnes. At 50 mm and 2,350 kg/m³: 3,200 × 0.050 × 2,350 ÷ 1,000 = <strong>376 tonnes</strong>. Add 7% waste
+                        = order <strong>402 tonnes</strong>.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">3</div>
                     <h3>Separate Bitumen &amp; Aggregate</h3>
-                    <p>Apply the mix binder content percentage to the total weight. At 5.5% binder: 368 × 0.055 = <strong>20.2 t bitumen</strong> and 368 × 0.945 = <strong>347.8 t aggregate</strong>. For international projects, cross-reference with the
+                    <p>Apply the mix binder content percentage to the total weight. At 5.5% binder: 376 × 0.055 = <strong>20.7 t bitumen</strong> and 376 × 0.945 = <strong>355.3 t aggregate</strong>. For international projects, cross-reference with the
                         <a
                             href="/calculators/australia-bitumen-calculator/">Australia</a> or <a href="/calculators/new-zealand-bitumen-calculator/">New Zealand Calculator</a> for region-specific mix density defaults.</p>
                 </div>
@@ -674,7 +674,7 @@
                     <button class="faq-q">How do I convert kg/m² to tonnes for an asphalt project? <span class="faq-icon">+</span></button>
                     <div class="faq-a">
                         <p>Some specifications express asphalt application rates in kg/m² (kilograms per square metre). To convert to total tonnes: multiply kg/m² by your total area in m², then divide by 1,000. <strong>Example:</strong> A spec calls for
-                            115 kg/m² for a 50 mm dense-graded AC layer (at 2,300 kg/m³). For a 500 m² car park: 115 × 500 ÷ 1,000 = <strong>57.5 tonnes</strong>. The kg/m² rate is simply density × thickness in metres: 2,300 × 0.050 = 115 kg/m². You can
+                            117.5 kg/m² for a 50 mm dense-graded AC layer (at 2,350 kg/m³). For a 500 m² car park: 117.5 × 500 ÷ 1,000 = <strong>58.75 tonnes</strong>. The kg/m² rate is simply density × thickness in metres: 2,350 × 0.050 = 117.5 kg/m². You can
                             verify your calculator result by checking the implied kg/m² = total tonnes × 1,000 ÷ area.</p>
                     </div>
                 </div>
@@ -785,14 +785,14 @@
     </footer>
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
-    <script defer="" src="/js/product.js?v=20261209"></script>
-<script src="/js/app.min.js?v=20261209"></script>
+    <script defer="" src="/js/product.js?v=20261209b"></script>
+<script src="/js/app.min.js?v=20261209b"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (window.BitCalc) {
                 window.BitCalc.setDefaults({
                     bitumenContent: 5.5,
-                    density: 2300
+                    density: 2350
                 });
             }
         });

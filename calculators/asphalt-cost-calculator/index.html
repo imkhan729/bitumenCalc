@@ -573,7 +573,7 @@
               <div class="calc-field">
                 <label for="density" class="calc-field-label">Compacted Density</label>
                 <div class="calc-field-control-row">
-                  <input id="density" inputmode="decimal" max="3000" min="1000" step="10" type="number" value="2500" class="input-measure" />
+                  <input id="density" inputmode="decimal" max="3000" min="1000" step="10" type="number" value="2350" class="input-measure" />
                   <select aria-label="Density unit" id="densityUnit" class="select-unit">
                     <option selected value="kg/m3">kg/m³</option>
                     <option value="t/m3">t/m³</option>
@@ -928,12 +928,12 @@
     var currSymbols = { USD: '$', AUD: 'A$', CAD: 'C$', NZD: 'NZ$', GBP: '£', EUR: '€', ZAR: 'R', INR: '₹' };
 
     var MIX_PRESETS = {
-      dense: { content: 6.0, density: 2500 },
+      dense: { content: 6.0, density: 2350 },
       sma: { content: 6.5, density: 2300 },
       ogfc: { content: 5.0, density: 2100 },
       porous: { content: 4.5, density: 2000 },
       rap: { content: 4.5, density: 2250 },
-      custom: { content: 6.0, density: 2500 }
+      custom: { content: 6.0, density: 2350 }
     };
 
     // Toast function
@@ -1056,7 +1056,7 @@
         thicknessInput.value = Math.round(parseFloat(thicknessInput.value) * 25.4);
       }
       if (densityInput.value) {
-        densityInput.value = Math.round(parseFloat(densityInput.value) * 16.0185) || '2500';
+        densityInput.value = Math.round(parseFloat(densityInput.value) * 16.0185) || '2350';
       }
       calculate();
       showToast('Switched to Metric units');
@@ -1084,7 +1084,7 @@
         thicknessInput.value = (parseFloat(thicknessInput.value) / 25.4).toFixed(1).replace(/\.0$/, '');
       }
       if (densityInput.value) {
-        densityInput.value = Math.round(parseFloat(densityInput.value) / 16.0185) || '156';
+        densityInput.value = Math.round(parseFloat(densityInput.value) / 16.0185) || '147';
       }
       calculate();
       showToast('Switched to Imperial units');
@@ -1117,7 +1117,7 @@
       var t = parseFloat(thicknessInput.value) || 0;
       var tu = thicknessUnit.value;
       var b = parseFloat(bitumenInput.value) || 6.0;
-      var d = parseFloat(densityInput.value) || 2500;
+      var d = parseFloat(densityInput.value) || 2350;
       var du = densityUnit.value;
       var p = parseFloat(priceInput.value) || 0;
       var pu = priceUnit.value;
@@ -1624,12 +1624,12 @@
 </footer>
 
 <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
-<script defer="" src="/js/product.js?v=20261209"></script>
-<script src="/js/app.min.js?v=20261209"></script>
+<script defer="" src="/js/product.js?v=20261209b"></script>
+<script src="/js/app.min.js?v=20261209b"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (window.BitCalc) {
-      window.BitCalc.setDefaults({ bitumenContent: 6.0, density: 2500, currency: 'USD' });
+      window.BitCalc.setDefaults({ bitumenContent: 6.0, density: 2350, currency: 'USD' });
     }
   });
 </script>

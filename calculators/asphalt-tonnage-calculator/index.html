@@ -165,8 +165,8 @@
 }
 </script>
 
-<link as="script" href="/js/app.min.js?v=20261209" rel="preload"/>
-<script defer="" src="/js/product.js?v=20261209"></script>
+<link as="script" href="/js/app.min.js?v=20261209b" rel="preload"/>
+<script defer="" src="/js/product.js?v=20261209b"></script>
 
 
 
@@ -586,7 +586,7 @@
               <div class="calc-field">
                 <label for="density" class="calc-field-label">Compacted Density</label>
                 <div class="calc-field-control-row">
-                  <input id="density" inputmode="decimal" max="3000" min="1000" step="10" type="number" value="2300" class="input-measure" />
+                  <input id="density" inputmode="decimal" max="3000" min="1000" step="10" type="number" value="2350" class="input-measure" />
                   <select aria-label="Density unit" id="densityUnit" class="select-unit">
                     <option selected value="kg/m3">kg/m³</option>
                     <option value="t/m3">t/m³</option>
@@ -1250,7 +1250,7 @@
 <footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="nav-logo" href="/"><span class="nav-logo-icon">B</span><span class="nav-logo-text">Bitumen<span>Calc</span></span></a><p>Practical pavement estimates.<br/>Clear inputs. Transparent formulas.</p><a href="/editorial-policy/">How we check our calculations →</a></div><div class="footer-col"><p class="footer-label">Popular calculators</p><ul><li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt tonnage</a></li><li><a href="/calculators/asphalt-cost-calculator/">Project cost</a></li><li><a href="/calculators/road-asphalt-calculator/">Road quantity</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div class="footer-col"><p class="footer-label">Resources</p><ul><li><a href="/blog/">Engineering guides</a></li><li><a href="/blog/asphalt-density-guide/">Density reference</a></li><li><a href="/blog/asphalt-thickness-guide/">Thickness guide</a></li><li><a href="/authors/jimmy/">Author</a></li></ul></div><div class="footer-col"><p class="footer-label">BitumenCalc</p><ul><li><a href="/about-us/">About us</a></li><li><a href="/contact-us/">Contact</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/disclaimer/">Calculator limitations</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 BitumenCalc</p><div class="footer-bottom-links"><a href="/privacy-policy/">Privacy</a><a href="/terms-and-conditions/">Terms</a><a href="#" onclick="if(window.bcOpenConsent){window.bcOpenConsent();}return false;">Cookie Preferences</a></div></div></div></footer>
 
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop">↑</button>
-<script src="/js/app.min.js?v=20261209"></script>
+<script src="/js/app.min.js?v=20261209b"></script>
 <script>
 (function() {
   function initUnifiedCalculator() {
@@ -1439,7 +1439,7 @@
       var wu = widthUnit ? widthUnit.value : 'm';
       var t = parseFloat(thicknessInput ? thicknessInput.value : 0) || 0;
       var tu = thicknessUnit ? thicknessUnit.value : 'mm';
-      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2300);
+      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2350);
       var du = densityUnit ? densityUnit.value : 'kg/m3';
       var bitPct = parseFloat(bitumenInput ? bitumenInput.value : 0) || 5.5;
       var pr = parseFloat(priceInput ? priceInput.value : 0) || 0;
@@ -1494,7 +1494,7 @@
       var wu = widthUnit ? widthUnit.value : (isImperial ? 'ft' : 'm');
       var t = parseFloat(thicknessInput ? thicknessInput.value : 0) || (isImperial ? 2 : 50);
       var tu = thicknessUnit ? thicknessUnit.value : (isImperial ? 'in' : 'mm');
-      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2300);
+      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2350);
       var du = densityUnit ? densityUnit.value : (isImperial ? 'lb/ft3' : 'kg/m3');
       var bitPct = parseFloat(bitumenInput ? bitumenInput.value : 0) || 5.5;
 
@@ -1547,7 +1547,7 @@
         if (priceInput) priceInput.value = '';
         if (mixTypeSelect) mixTypeSelect.value = 'dense';
         if (bitumenInput) bitumenInput.value = '5.5';
-        if (densityInput) densityInput.value = '2300';
+        if (densityInput) densityInput.value = '2350';
         recalculate();
       });
     }
@@ -1612,7 +1612,7 @@
 
     // Connect with window.BitCalc
     if (window.BitCalc) {
-      window.BitCalc.setDefaults({ bitumenContent: 5.5, density: 2300, currency: 'USD' });
+      window.BitCalc.setDefaults({ bitumenContent: 5.5, density: 2350, currency: 'USD' });
     }
 
     // Initial zero state calculation

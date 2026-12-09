@@ -18,7 +18,7 @@
 <meta content="#111827" name="msapplication-TileColor"/>
 <meta content="#F8FAFC" name="theme-color"/>
 <title>Bitumen Calculator — Asphalt Tonnage, Binder &amp; Cost</title>
-<meta content="Free bitumen calculator: asphalt tonnage, binder and aggregate from length, width and thickness. 1 tonne covers 8.5 m² at 50 mm. Metric &amp; imperial." name="description"/>
+<meta content="Free bitumen calculator: asphalt tonnage, binder and aggregate from length, width and thickness. 1 tonne covers 8.51 m² at 50 mm. Metric &amp; imperial." name="description"/>
 <meta content="BitumenCalc" name="author"/>
 <meta content="bitumen calculator, bitumen calculation, bitumen quantity calculation, how to calculate bitumen, asphalt calculator, bitumen density calculator, bitumen spray rate calculation" name="keywords"/>
 <link href="https://www.bitumencalc.com/" rel="canonical"/>
@@ -28,7 +28,7 @@
 <meta content="en_US" property="og:locale"/>
 <meta content="https://www.bitumencalc.com/" property="og:url"/>
 <meta content="Bitumen Calculator — Asphalt Tonnage, Binder &amp; Cost" property="og:title"/>
-<meta content="Free bitumen calculator: asphalt tonnage, binder and aggregate from length, width and thickness. 1 tonne covers 8.5 m² at 50 mm. Metric &amp; imperial." property="og:description"/>
+<meta content="Free bitumen calculator: asphalt tonnage, binder and aggregate from length, width and thickness. 1 tonne covers 8.51 m² at 50 mm. Metric &amp; imperial." property="og:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="675" property="og:image:height"/>
@@ -38,7 +38,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@BitumenCalc" name="twitter:creator"/>
 <meta content="Bitumen Calculator — Asphalt Tonnage, Binder &amp; Cost" name="twitter:title"/>
-<meta content="Free bitumen calculator: asphalt tonnage, binder and aggregate from length, width and thickness. 1 tonne covers 8.5 m² at 50 mm. Metric &amp; imperial." name="twitter:description"/>
+<meta content="Free bitumen calculator: asphalt tonnage, binder and aggregate from length, width and thickness. 1 tonne covers 8.51 m² at 50 mm. Metric &amp; imperial." name="twitter:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" name="twitter:image"/>
 <meta content="BitumenCalc civil engineering tool" name="twitter:image:alt"/>
 <!-- Robots -->
@@ -179,11 +179,11 @@
 }
 </script>
 
-<link as="script" href="/js/app.min.js?v=20261209" rel="preload"/>
+<link as="script" href="/js/app.min.js?v=20261209b" rel="preload"/>
 
 <!-- Modern Engineering SaaS Design System -->
 
-<script defer="" src="/js/product.js?v=20261209"></script>
+<script defer="" src="/js/product.js?v=20261209b"></script>
 
 
 
@@ -708,7 +708,7 @@
                 <div class="calc-field">
                   <label for="density" class="calc-field-label">Compacted Density</label>
                   <div class="calc-field-control-row">
-                    <input id="density" inputmode="decimal" max="3000" min="1000" step="10" type="number" value="2300" class="input-measure" />
+                    <input id="density" inputmode="decimal" max="3000" min="1000" step="10" type="number" value="2350" class="input-measure" />
                     <select aria-label="Density unit" id="densityUnit" class="select-unit">
                       <option selected value="kg/m3">kg/m³</option>
                       <option value="t/m3">t/m³</option>
@@ -1622,7 +1622,7 @@
 <div class="calc-toast-notification" id="calcToast"></div>
 
 <!-- Core Application Engine Scripts -->
-<script src="/js/app.min.js?v=20261209"></script>
+<script src="/js/app.min.js?v=20261209b"></script>
 
 <!-- =========================================================
      STANDARDIZED HOMEPAGE CALCULATOR & TABLES CONTROLLER
@@ -1866,7 +1866,7 @@
       var wu = widthUnit ? widthUnit.value : 'm';
       var t = parseFloat(thicknessInput ? thicknessInput.value : 0) || 0;
       var tu = thicknessUnit ? thicknessUnit.value : 'mm';
-      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2300);
+      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2350);
       var du = densityUnit ? densityUnit.value : 'kg/m3';
       var bitPct = parseFloat(bitumenInput ? bitumenInput.value : 0) || 5.5;
       var pr = parseFloat(priceInput ? priceInput.value : 0) || 0;
@@ -1921,7 +1921,7 @@
       var wu = widthUnit ? widthUnit.value : (isImperial ? 'ft' : 'm');
       var t = parseFloat(thicknessInput ? thicknessInput.value : 0) || (isImperial ? 2 : 50);
       var tu = thicknessUnit ? thicknessUnit.value : (isImperial ? 'in' : 'mm');
-      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2300);
+      var dens = parseFloat(densityInput ? densityInput.value : 0) || (isImperial ? 145 : 2350);
       var du = densityUnit ? densityUnit.value : (isImperial ? 'lb/ft3' : 'kg/m3');
       var bitPct = parseFloat(bitumenInput ? bitumenInput.value : 0) || 5.5;
 
@@ -1974,7 +1974,7 @@
         if (priceInput) priceInput.value = '';
         if (mixTypeSelect) mixTypeSelect.value = 'dense';
         if (bitumenInput) bitumenInput.value = '5.5';
-        if (densityInput) densityInput.value = '2300';
+        if (densityInput) densityInput.value = '2350';
         recalculate();
       });
     }

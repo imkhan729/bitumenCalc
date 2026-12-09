@@ -864,7 +864,9 @@ const SUFFIX = document.getElementById('calcFormFull') ? 'Full' : '';
 
 function initCalculator() {
   const form = document.getElementById('calcForm' + SUFFIX);
-  if (!form) return;
+  /* Only pages without an inline engine opt in via data-bitcalc-engine;
+     inline-engine pages bind their own recalculate() and must not double-bind. */
+  if (!form || !form.hasAttribute('data-bitcalc-engine')) return;
 
   form.querySelectorAll('input, select').forEach(el => {
     el.addEventListener('input', debounce(runCalculation, 200));
@@ -1127,3 +1129,12 @@ window.BitCalc = {
     }
   }
 };
+
+/* Boot the shared calculator engine on opt-in pages (square-metres,
+   square-feet-to-tons). Previously initCalculator was defined but never
+   called, so those pages' Calculate button and instant recalc were dead. */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCalculator);
+} else {
+  initCalculator();
+}

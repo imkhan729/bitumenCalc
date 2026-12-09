@@ -155,15 +155,15 @@
       "name": "How much asphalt do I need for a standard cul-de-sac in a residential subdivision?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A typical residential cul-de-sac has a paved turnaround radius of 8–10 m (measured to the kerb). For a 9 m radius full circle at 75 mm total asphalt (2 lifts): Area = π × 81 = 254.5 m². Weight = 254.5 × 0.075 × 2,300 ÷ 1,000 = 43.9 tonnes. Add 5–8% overage = order 46–47 tonnes. This quantity is in addition to the connecting street asphalt — use the Road Asphalt Calculator for the street section and sum both quantities for the total subdivision road asphalt order. Council specifications for residential subdivisions typically specify 40–50 mm surface course over a 75–100 mm base course."
+        "text": "A typical residential cul-de-sac has a paved turnaround radius of 8–10 m (measured to the kerb). For a 9 m radius full circle at 75 mm total asphalt (2 lifts): Area = π × 81 = 254.5 m². Weight = 254.5 × 0.075 × 2,350 ÷ 1,000 = 44.9 tonnes. Add 5–8% overage = order 47–49 tonnes. This quantity is in addition to the connecting street asphalt — use the Road Asphalt Calculator for the street section and sum both quantities for the total subdivision road asphalt order. Council specifications for residential subdivisions typically specify 40–50 mm surface course over a 75–100 mm base course."
       }
     }
   ]
 }
 </script>
 
-<link as="script" href="/js/app.min.js?v=20261209" rel="preload"/>
-<script defer="" src="/js/product.js?v=20261209"></script>
+<link as="script" href="/js/app.min.js?v=20261209b" rel="preload"/>
+<script defer="" src="/js/product.js?v=20261209b"></script>
 
 
 
@@ -426,7 +426,7 @@
             <div class="field-grid-2col">
               <div class="calc-field">
                 <label for="circDensity" class="calc-field-label">Compacted Density (kg/m³)</label>
-                <input id="circDensity" inputmode="decimal" max="4000" min="500" step="10" type="number" value="2300" class="calc-clean-input" />
+                <input id="circDensity" inputmode="decimal" max="4000" min="500" step="10" type="number" value="2350" class="calc-clean-input" />
               </div>
 
               <div class="calc-field">
@@ -745,7 +745,7 @@
 <div class="step-card">
 <div class="step-num">2</div>
 <h3>Cul-de-Sac Example — Full Circle</h3>
-<p>A residential cul-de-sac turnaround with radius = 8 m, 75 mm total asphalt at 2,300 kg/m³. <strong>Area = π × 8² = 201.1 m².</strong> Weight = 201.1 × 0.075 × 2,300 ÷ 1,000 = <strong>34.7 tonnes</strong>. For a two-coat design (50 mm base + 25 mm surface): calculate each layer separately with their respective mix densities. For the full project including connecting road, use the <a href="/calculators/road-asphalt-calculator/">Road Asphalt Calculator</a>.</p>
+<p>A residential cul-de-sac turnaround with radius = 8 m, 75 mm total asphalt at 2,350 kg/m³. <strong>Area = π × 8² = 201.1 m².</strong> Weight = 201.1 × 0.075 × 2,350 ÷ 1,000 = <strong>35.4 tonnes</strong>. For a two-coat design (50 mm base + 25 mm surface): calculate each layer separately with their respective mix densities. For the full project including connecting road, use the <a href="/calculators/road-asphalt-calculator/">Road Asphalt Calculator</a>.</p>
 </div>
 <div class="step-card">
 <div class="step-num">3</div>
@@ -779,7 +779,7 @@
 <div class="pillar-card">
 <div class="pillar-icon" style="background:var(--sky-light);">🏘️</div>
 <h3>Residential Cul-de-Sac Development</h3>
-<p>Subdivision developers and residential paving contractors calculate asphalt quantities for cul-de-sac turnaround areas. A standard residential cul-de-sac has a full-circle paved radius of 7.5–10 m. For a 9 m radius at 75 mm total asphalt: 254.5 m² × 0.075 × 2,300 ÷ 1,000 = <strong>43.9 tonnes</strong>. This is calculated separately from the connecting street tonnage and combined for the plant order. Use the <a href="/calculators/road-asphalt-calculator/">Road Asphalt Calculator</a> for the street section.</p>
+<p>Subdivision developers and residential paving contractors calculate asphalt quantities for cul-de-sac turnaround areas. A standard residential cul-de-sac has a full-circle paved radius of 7.5–10 m. For a 9 m radius at 75 mm total asphalt: 254.5 m² × 0.075 × 2,350 ÷ 1,000 = <strong>44.9 tonnes</strong>. This is calculated separately from the connecting street tonnage and combined for the plant order. Use the <a href="/calculators/road-asphalt-calculator/">Road Asphalt Calculator</a> for the street section.</p>
 <p>Related: <a href="/calculators/asphalt-cost-calculator/">Asphalt Cost Calculator</a></p>
 </div>
 <div class="pillar-card">
@@ -923,7 +923,7 @@
 </section>
 <!-- FOOTER -->
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop">↑</button>
-<script src="/js/app.min.js?v=20261209"></script>
+<script src="/js/app.min.js?v=20261209b"></script>
 <script>
 function toggleInnerRadius() {
   const shapeEl = document.getElementById('circShape');
@@ -1007,7 +1007,7 @@ function resetCircular() {
     if (el) el.value = '';
   });
   const dens = document.getElementById('circDensity');
-  if (dens) dens.value = '2300';
+  if (dens) dens.value = '2350';
   const bit = document.getElementById('circBitumen');
   if (bit) bit.value = '5.5';
   const emptyEl = document.getElementById('circ-empty');
