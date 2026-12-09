@@ -188,7 +188,7 @@
 
 
 
-<link rel="stylesheet" href="/css/site.min.css?v=20261209c">
+<link rel="stylesheet" href="/css/site.min.css?v=20261209d">
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
@@ -553,7 +553,7 @@
             <div class="field-grid-2col" style="margin-top: 14px;">
               <div class="calc-field">
                 <label for="bitumenContent" class="calc-field-label">Bitumen Content (%)</label>
-                <input id="bitumenContent" inputmode="decimal" max="15" min="1" step="0.1" type="number" value="6.0" class="calc-clean-input" />
+                <input id="bitumenContent" inputmode="decimal" max="15" min="1" step="0.1" type="number" value="5.5" class="calc-clean-input" />
               </div>
 
               <div class="calc-field">
@@ -742,7 +742,7 @@
                   </div>
                   <div>
                     <div class="hud-bento-title">Binder (Bitumen)</div>
-                    <div class="hud-bento-sub" id="resBitumenSub">Typically 5–7% of mix mass<br/>(Assuming 6.0%)</div>
+                    <div class="hud-bento-sub" id="resBitumenSub">Typically 5–7% of mix mass<br/>(Assuming 5.5%)</div>
                   </div>
                 </div>
                 <div class="hud-bento-val" id="resBitumen" style="color: #B45309;">0.00 t</div>
@@ -760,7 +760,7 @@
                   </div>
                   <div>
                     <div class="hud-bento-title">Aggregate</div>
-                    <div class="hud-bento-sub" id="resAggregateSub">Total aggregate (mix mass − binder)<br/>(Assuming 6.0% binder)</div>
+                    <div class="hud-bento-sub" id="resAggregateSub">Total aggregate (mix mass − binder)<br/>(Assuming 5.5% binder)</div>
                   </div>
                 </div>
                 <div class="hud-bento-val" id="resAggregate">0.00 t</div>
@@ -774,11 +774,11 @@
             <div class="breakdown-bar" id="mixBreakdownWrap" style="display: none; margin-top: 14px;">
               <div class="breakdown-bar-label">Mix Composition Breakdown</div>
               <div class="breakdown-track">
-                <div class="breakdown-fill-bitumen" id="bitPctBar" style="width: 6.0%;"></div>
+                <div class="breakdown-fill-bitumen" id="bitPctBar" style="width: 5.5%;"></div>
                 <div class="breakdown-fill-aggregate"></div>
               </div>
               <div class="breakdown-legend">
-                <div class="legend-item"><div class="legend-dot orange"></div><span id="bitLegendPct">6.0% Bitumen Binder</span></div>
+                <div class="legend-item"><div class="legend-dot orange"></div><span id="bitLegendPct">5.5% Bitumen Binder</span></div>
                 <div class="legend-item"><div class="legend-dot blue"></div><span id="aggLegendPct">94.0% Mineral Aggregate</span></div>
               </div>
             </div>
@@ -907,12 +907,12 @@
     var currSymbols = { USD: '$', AUD: 'A$', CAD: 'C$', NZD: 'NZ$', GBP: '£', EUR: '€', ZAR: 'R', INR: '₹' };
 
     var MIX_PRESETS = {
-      dense: { content: 6.0, density: 2350 },
+      dense: { content: 5.5, density: 2350 },
       sma: { content: 6.5, density: 2300 },
       ogfc: { content: 5.0, density: 2100 },
       porous: { content: 4.5, density: 2000 },
       rap: { content: 4.5, density: 2250 },
-      custom: { content: 6.0, density: 2350 }
+      custom: { content: 5.5, density: 2350 }
     };
 
     // Toast function
@@ -1094,7 +1094,7 @@
       var wu = widthUnit.value;
       var t = parseFloat(thicknessInput.value) || 0;
       var tu = thicknessUnit.value;
-      var b = parseFloat(bitumenInput.value) || 6.0;
+      var b = parseFloat(bitumenInput.value) || 5.5;
       var d = parseFloat(densityInput.value) || 2350;
       var du = densityUnit.value;
       var p = parseFloat(priceInput.value) || 0;
@@ -1155,11 +1155,11 @@
       var dispW = isZero ? 7.5 : wM;
       var dispT = isZero ? 0.050 : tM;
       var dispVol = isZero ? 37.500 : volM3;
-      var dispD = isZero ? 2500 : dKg;
-      var dispMass = isZero ? 93.750 : massT;
-      var dispB = isZero ? 6.0 : b;
-      var dispBitT = isZero ? 5.625 : bitT;
-      var dispAggT = isZero ? 88.125 : aggT;
+      var dispD = isZero ? 2350 : dKg;
+      var dispMass = isZero ? 88.125 : massT;
+      var dispB = isZero ? 5.5 : b;
+      var dispBitT = isZero ? 4.847 : bitT;
+      var dispAggT = isZero ? 83.278 : aggT;
 
       var prefix = '';
 
@@ -1204,7 +1204,7 @@
       thicknessInput.placeholder = '0';
       priceInput.value = '150';
       priceInput.placeholder = '150';
-      bitumenInput.value = '6.0';
+      bitumenInput.value = '5.5';
       densityInput.value = '2350';
       densityUnit.value = 'kg/m3';
       priceUnit.value = 'tonne';
@@ -1604,7 +1604,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (window.BitCalc) {
-      window.BitCalc.setDefaults({ bitumenContent: 6.0, density: 2350, currency: 'USD' });
+      window.BitCalc.setDefaults({ bitumenContent: 5.5, density: 2350, currency: 'USD' });
     }
   });
 </script>

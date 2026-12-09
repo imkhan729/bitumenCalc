@@ -7540,14 +7540,14 @@ summary:focus-visible,
   padding: .75rem .875rem;
   text-align: left;
   vertical-align: bottom;
-  background: var(--rf-navy-50);
-  color: var(--rf-navy);
+  background: var(--rf-navy);
+  color: #fff;
   font-size: .875rem;
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0;
   white-space: nowrap;
-  border-bottom: 2px solid var(--rf-navy);
+  border-bottom: 2px solid var(--rf-gold);
 }
 .ref-table td,
 :is(main, article) table:not([class]) td {
@@ -8139,3 +8139,13 @@ input[type="number"], input[type="text"], select {
 
 /* Blog tools grid breakpoints (directory uses .dir-grid above) */
 .blog-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); gap: 1rem; }
+
+/* Polish round 2026-12-09: guide/blog table headers navy/white.
+   Refresh block set a pale navy-50 tint; legacy rules (.ref-table th
+   #f1f5f9 etc.) also compete. thead-scoped, later in file = wins. */
+.ref-table thead th,
+:is(main, article) table:not([class]) thead th {
+  background: var(--rf-navy, #0b1628);
+  color: #fff;
+  border-bottom: 2px solid var(--rf-gold, #f59e0b);
+}
