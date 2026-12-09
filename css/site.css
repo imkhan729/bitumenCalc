@@ -6811,3 +6811,1331 @@ input::placeholder {
   font-size: 0.82rem;
   letter-spacing: 0.02em;
 }
+/* =====================================================================
+   BitumenCalc refresh override layer v1 (Dec 2026)
+   Append to the END of css/site.css, then re-minify to site.min.css.
+
+   - Do NOT wrap this in @layer: layered rules lose to unlayered site.css.
+   - Class names come from the live site.css. Three new hook classes are
+     introduced and listed in the HTML edit list:
+       .page-cost (on <body> of the cost calculator)
+       .next-steps / .next-step-link (new block under results)
+       .num (numeric table cells), .is-tall (long table wrappers)
+       .mobile-nav-cta (CTA inside the mobile menu)
+   - The print/PDF report (#printReportRoot, .report-*) is not touched.
+   - Contrast ratios in comments are WCAG 2.x, measured on #ffffff unless noted.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   0. TOKENS: one primary (navy), one accent (gold), one neutral ramp
+   --------------------------------------------------------------------- */
+:root {
+  --rf-navy: #0b1628;          /* primary: ink, headers, result hero, primary buttons */
+  --rf-navy-700: #162240;
+  --rf-navy-50: #eef2f8;       /* navy tint for chips, table heads, hovers */
+  --rf-gold: #f59e0b;          /* accent FILL only: 2.15:1 as text on white, so never text */
+  --rf-gold-soft: #fef3c7;     /* highlight fill; navy on it = 16.3:1 */
+  --rf-gold-ink: #92400e;      /* gold-family TEXT on white = 7.09:1 */
+  --rf-bg: #f8fafc;
+  --rf-surface: #ffffff;
+  --rf-surface-2: #f1f5f9;
+  --rf-border: #e2e8f0;
+  --rf-border-strong: #cbd5e1;
+  --rf-text: #0b1628;
+  --rf-text-2: #334155;        /* body copy, 9.9:1 on #f8fafc */
+  --rf-muted: #475569;         /* lowest allowed for helper text: 7.58:1 */
+  --rf-success: #047857;       /* status only, never decoration */
+  --rf-radius: 12px;
+  --rf-radius-sm: 8px;
+  --rf-shadow: 0 1px 2px rgba(11, 22, 40, .06), 0 4px 12px rgba(11, 22, 40, .06);
+  --rf-tap: 44px;
+  --rf-header-h: 64px;
+  --rf-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --rf-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Map the legacy competing tokens onto the two-colour system.
+     site.css's last :root block sets blue #2563EB as primary and an
+     .eyebrow purple #7c3aed. These remaps stop both from rendering. */
+  --brand-blue: var(--rf-navy);
+  --brand-blue-hover: var(--rf-navy-700);
+  --brand-blue-light: var(--rf-navy-50);
+  --border-focus: var(--rf-navy);
+  --accent-yellow: var(--rf-gold);
+  --accent-hover: #d97706;
+  --accent-light: var(--rf-gold-soft);
+  --purple: var(--rf-gold-ink);
+  --primary-ink: var(--rf-navy);
+  --muted-text: var(--rf-muted);
+  --ink-muted: var(--rf-muted);
+  --text-muted: var(--rf-muted);
+  --subtle-text: #64748b;      /* 4.76:1: large text or placeholders only */
+  --font-sans: var(--rf-font);
+
+  color-scheme: light;
+}
+
+/* Dark-mode guard.
+   site.css sets dark tokens under prefers-color-scheme:dark, but hundreds of
+   components hard-code light values (#0F172A text, #fff/#F0FDF4 panels). On a
+   dark-mode phone that gives navy text on slate. Pin light until a real dark
+   theme exists. The preferred fix is HTML: <html data-theme="light">. This is
+   the CSS fallback: same specificity as the original (0,2,0), so it wins by
+   coming later. Delete this block if you build a proper dark theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f8fafc;
+    --bg-2: #f1f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --border-2: #cbd5e1;
+    --text: #0b1628;
+    --text-2: #334155;
+    --text-muted: #475569;
+    --text-light: #64748b;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   1. BASE TYPE SCALE (1.25 ratio, fluid between 360px and 1280px)
+   Element selectors only, so component classes keep their own sizes.
+   --------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  font-family: var(--rf-font);
+  font-size: 1rem;              /* 16px; never smaller for body copy */
+  line-height: 1.6;
+  color: var(--rf-text-2);
+}
+h1, h2, h3, h4,
+.hero-title {
+  font-family: var(--rf-font);  /* drops Sora: one sans family site-wide */
+  color: var(--rf-navy);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem); line-height: 1.15; font-weight: 800; }   /* 28 to 40px */
+h2 { font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem); line-height: 1.25; font-weight: 750; } /* 22 to 30px */
+h3 { font-size: clamp(1.125rem, 1.05rem + .35vw, 1.25rem); line-height: 1.35; font-weight: 700; } /* 18 to 20px */
+h4 { font-size: 1rem; line-height: 1.4; font-weight: 700; }
+p, li, dd { text-wrap: pretty; }
+
+/* Anchor jumps (TOC, FAQ links) land below the sticky header */
+:target,
+h2[id], h3[id], .faq-item[id] {
+  scroll-margin-top: calc(var(--rf-header-h) + 16px);
+}
+
+/* In-content links: navy text with a gold underline. No more blue. */
+:is(main, article) a:not([class]),
+.faq-answer a,
+.answer-summary a {
+  color: var(--rf-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--rf-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+:is(main, article) a:not([class]):hover,
+.faq-answer a:hover,
+.answer-summary a:hover {
+  text-decoration-color: var(--rf-navy);
+}
+
+/* One focus style everywhere: navy ring plus gold halo (navy ring is 18:1 on white) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--rf-navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, .45);
+}
+
+/* Eyebrows: sentence case, 14px, gold-ink. Tiny purple all-caps goes away.
+   (If the HTML text itself is uppercase, retype it; see HTML edit 10.) */
+.eyebrow,
+.hero-content .eyebrow,
+.tool-card-category {
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--rf-gold-ink);
+}
+
+/* Badges: two variants only. Blue becomes navy tint, amber stays amber. */
+.badge-pill-blue {
+  background: var(--rf-navy-50);
+  color: var(--rf-navy-700);
+  border: 1px solid #d5ddeb;
+}
+.badge-pill-amber {
+  background: var(--rf-gold-soft);
+  color: var(--rf-gold-ink);
+  border: 1px solid #fde68a;
+}
+.badge-pill-blue,
+.badge-pill-amber {
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* "Civil Engine v2.4 Active": CSS fallback until it is deleted from HTML */
+.calc-engine-badge { display: none; }
+
+/* Section rhythm, and remove empty grey bands */
+.section { padding-block: clamp(2.5rem, 1.75rem + 2.5vw, 4rem); }
+.section-alt { background: var(--rf-surface-2); }
+.section:empty,
+.section-alt:empty { display: none; }
+.section-header { margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.section-header p { color: var(--rf-muted); max-width: 65ch; }
+
+
+/* ---------------------------------------------------------------------
+   2. HERO
+   --------------------------------------------------------------------- */
+/* Calculator pages with no preview card: single column, no empty right side */
+.hero-grid:not(:has(.hero-preview-card)) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 52rem;
+}
+.hero-desc,
+.hero-content > p {
+  font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+  color: var(--rf-text-2);
+  max-width: 62ch;
+}
+.hero-preview-card {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 16px;
+  box-shadow: var(--rf-shadow);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. QUICK ANSWER, AUTHOR
+   --------------------------------------------------------------------- */
+.answer-summary {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-left: 4px solid var(--rf-gold);
+  border-radius: var(--rf-radius-sm);
+  padding: 1rem 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--rf-text-2);
+  max-width: 72ch;
+}
+.answer-summary strong { color: var(--rf-navy); }
+
+/* Compact byline: one line under the H1, not a card */
+.featured-author,
+.article-byline-author {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font-size: .875rem;
+  color: var(--rf-muted);
+}
+.featured-author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: none;
+  object-fit: cover;
+}
+.featured-author-name { font-weight: 700; color: var(--rf-navy); }
+.featured-author-role { color: var(--rf-muted); }
+
+
+/* ---------------------------------------------------------------------
+   4. CALCULATOR FORM
+   --------------------------------------------------------------------- */
+.calc-form-card {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 16px;
+  box-shadow: var(--rf-shadow);
+}
+.calc-card-header {
+  padding-bottom: .75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rf-border);
+}
+.calc-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--rf-navy);
+}
+.calc-field { margin-bottom: 1.125rem; }
+.calc-field-label {            /* labels are already strong: keep weight, fix rhythm */
+  display: block;
+  margin-bottom: .375rem;
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--rf-navy);
+}
+.calc-field-sub {              /* was tiny grey, now 14px at 7.58:1 */
+  display: block;
+  margin-top: .375rem;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--rf-muted);
+}
+
+/* Input and unit select joined into one 48px control. The unit select sizes
+   to its content (around 76px for "m", around 110px for "kg/m3") instead of
+   taking 40% of the row. */
+.calc-field-control-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.calc-field-control-row > .input-measure,
+.calc-field-control-row > :first-child:has(.input-measure) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.calc-field-control-row > .select-unit,
+.calc-field-control-row > :has(> .select-unit) {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 4.75rem;
+  max-width: 9rem;
+}
+.input-measure,
+.select-unit {
+  height: 48px;                /* do not go below 48px: thumb target */
+  min-height: 48px;
+  font-family: var(--rf-font);
+  color: var(--rf-navy);
+  border: 1px solid var(--rf-border-strong);
+  background-color: var(--rf-surface);
+}
+.input-measure {
+  padding: 0 .875rem;
+  font-size: 1.0625rem;        /* 17px, and >=16px stops iOS zoom-on-focus */
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--rf-radius-sm) 0 0 var(--rf-radius-sm);
+}
+.calc-field-control-row .select-unit {
+  width: 100%;
+  padding: 0 2rem 0 .75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rf-navy-700);
+  background-color: var(--rf-surface-2);   /* background-color only, so any chevron image stays */
+  border-left: 0;
+  border-radius: 0 var(--rf-radius-sm) var(--rf-radius-sm) 0;
+}
+.calc-field-control-row > .input-measure:only-child,
+.calc-field > .input-measure,
+.calc-field > .select-unit {
+  border-radius: var(--rf-radius-sm);
+  border-left: 1px solid var(--rf-border-strong);
+}
+.input-measure:hover,
+.select-unit:hover { border-color: #94a3b8; }
+.input-measure:focus-visible,
+.select-unit:focus-visible {
+  position: relative;
+  z-index: 1;
+  border-color: var(--rf-navy);
+}
+.input-measure::placeholder { color: #64748b; font-weight: 400; }
+
+/* Mode tabs and unit toggles as one segmented-control style */
+.calc-mode-tabs,
+.calc-tabs,
+.unit-toggle-segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--rf-surface-2);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+}
+.calc-tab,
+.unit-toggle-btn {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: .375rem .75rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--rf-muted);
+  font-size: .9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.calc-tab:is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]),
+.unit-toggle-btn:is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--rf-surface);
+  color: var(--rf-navy);
+  box-shadow: 0 1px 2px rgba(11, 22, 40, .12), 0 0 0 1px var(--rf-border);
+}
+
+/* Cost page: the cost mode is the only mode. The tabs and the duplicate
+   "Include Cost Estimate" toggle stay in the DOM for the JS but are hidden.
+   Requires <body class="page-cost"> plus the JS default change in HTML edit 1. */
+.page-cost .calc-mode-tabs,
+.page-cost :has(> .calc-cost-toggle-check) {
+  display: none;
+}
+
+/* Example chips (Driveway, Parking area) and thickness chips */
+.thickness-chip {
+  min-height: 36px;
+  padding: 0 .75rem;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border-strong);
+  background: var(--rf-surface);
+  color: var(--rf-text-2);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+/* Buttons: primary is gold fill with navy text (8.43:1), secondary is navy outline */
+.btn-primary,
+.calc-btn.btn-primary,
+.calc-btn[type="submit"] {
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--rf-gold);
+  color: var(--rf-navy);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.btn-primary:hover,
+.calc-btn.btn-primary:hover,
+.calc-btn[type="submit"]:hover { background: #fbbf24; }
+.btn-outline {
+  min-height: 44px;
+  border: 1.5px solid var(--rf-navy);
+  color: var(--rf-navy);
+  background: transparent;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.btn-outline:hover { background: var(--rf-navy-50); }
+
+
+/* ---------------------------------------------------------------------
+   5. RESULT CARD
+   One dark navy hero (the answer), quiet secondary tiles, a clear action
+   hierarchy. The truck/slogan watermark is removed.
+   --------------------------------------------------------------------- */
+.results-hud-card,
+.calc-results .result-card {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border-strong);   /* replaces the pale-yellow border */
+  border-radius: 16px;
+  box-shadow: var(--rf-shadow);
+}
+.results-hud-top {
+  padding-bottom: .75rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rf-border);
+}
+.results-hud-title { font-size: 1.125rem; font-weight: 700; color: var(--rf-navy); }
+.results-hud-subtitle { font-size: .875rem; color: var(--rf-muted); }
+.results-badge-calculated {
+  background: #ecfdf5;
+  color: var(--rf-success);                    /* 5.21:1 */
+  border: 1px solid #a7f3d0;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+/* Hero result: navy block. The number keeps its current (large) font-size. */
+.hud-hero-highlight {
+  position: relative;
+  background: var(--rf-navy);
+  border: 0;
+  border-radius: 12px;
+  color: #ffffff;
+  overflow: hidden;
+}
+/* Some children hard-code #0F172A text, so reset every text element first (0,1,1)... */
+.hud-hero-highlight :is(span, p, div, small, strong, label, b) { color: inherit; }
+/* ...then the specific parts (0,2,0) */
+.hud-hero-highlight .hud-hero-label {
+  color: #cbd5e1;                              /* 12.2:1 on navy */
+  font-size: .875rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hud-hero-highlight .hud-hero-number {
+  color: #ffffff;
+  font-family: var(--rf-font);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.hud-hero-highlight .hud-hero-unit { color: var(--rf-gold); font-weight: 700; }   /* 8.43:1 on navy */
+.hud-hero-highlight .hud-hero-sub { color: #cbd5e1; font-size: .875rem; }
+.hud-hero-highlight .hud-hero-icon-square {
+  background: rgba(245, 158, 11, .16);
+  color: var(--rf-gold);
+}
+.hud-hero-watermark { display: none; }         /* truck and "BUILD BETTER ROADS" */
+
+/* Secondary results: 2x2, quiet, tabular */
+.hud-bento-grid,
+.result-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+.hud-bento-card,
+.result-grid-2x2 .result-card {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  padding: .75rem .875rem;
+  box-shadow: none;
+}
+.hud-bento-icon { display: none; }             /* four pastel icon colours were the main accent noise */
+.hud-bento-title,
+.result-card-label {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--rf-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hud-bento-val,
+.result-card-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--rf-navy);
+  font-variant-numeric: tabular-nums;
+}
+.hud-bento-sub,
+.result-card-sub {
+  font-size: .8125rem;                         /* was 11px */
+  color: var(--rf-muted);
+}
+
+/* Cost panel: green becomes neutral with a gold rule (green is for status only) */
+.hud-cost-panel {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border-strong);
+  border-left: 4px solid var(--rf-gold);
+  border-radius: 10px;
+}
+.hud-cost-label {
+  color: var(--rf-muted);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hud-cost-amount {
+  color: var(--rf-navy);
+  font-variant-numeric: tabular-nums;
+}
+.hud-cost-sub { color: var(--rf-muted); font-size: .8125rem; }
+.hud-cost-badge {
+  background: var(--rf-navy-50);
+  color: var(--rf-navy-700);
+  border: 1px solid #d5ddeb;
+}
+
+/* On the cost page the cost IS the answer: it gets the navy hero
+   treatment and tonnage drops back to a tile. Pair with HTML edit 1d. */
+.page-cost .hud-cost-panel {
+  background: var(--rf-navy);
+  border: 0;
+  border-radius: 12px;
+  color: #ffffff;
+}
+.page-cost .hud-cost-panel :is(span, p, div, small, strong, label, b) { color: inherit; }
+.page-cost .hud-cost-panel .hud-cost-label,
+.page-cost .hud-cost-panel .hud-cost-sub { color: #cbd5e1; }
+.page-cost .hud-cost-panel .hud-cost-amount {
+  color: #ffffff;
+  font-size: clamp(2.25rem, 1.75rem + 2.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.page-cost .hud-cost-panel .hud-cost-badge {
+  background: rgba(245, 158, 11, .16);
+  color: var(--rf-gold);
+  border-color: rgba(245, 158, 11, .35);
+}
+.page-cost .hud-hero-highlight {
+  background: var(--rf-surface);
+  color: var(--rf-navy);
+  border: 1px solid var(--rf-border);
+}
+.page-cost .hud-hero-highlight .hud-hero-label,
+.page-cost .hud-hero-highlight .hud-hero-sub { color: var(--rf-muted); }
+.page-cost .hud-hero-highlight .hud-hero-number {
+  color: var(--rf-navy);
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+}
+.page-cost .hud-hero-highlight .hud-hero-unit { color: var(--rf-gold-ink); }
+
+/* Mix breakdown bar: teal becomes navy-700, so only navy and gold remain */
+.breakdown-fill-aggregate,
+.legend-dot.blue { background: var(--rf-navy-700); }
+.breakdown-fill-bitumen,
+.legend-dot.orange { background: var(--rf-gold); }
+
+/* Empty state: no "0.00 t" wall before the first calculation */
+.result-placeholder {
+  border: 1.5px dashed var(--rf-border-strong);
+  border-radius: 12px;
+  background: var(--rf-bg);
+  color: var(--rf-muted);
+  font-size: .9375rem;
+  text-align: center;
+}
+
+/* Actions: one filled (PDF, add .btn-hud-dark in HTML), two quiet */
+.hud-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.btn-hud-secondary,
+.btn-hud-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: var(--rf-tap);
+  padding: 0 1rem;
+  border-radius: 10px;
+  font-size: .9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-hud-secondary {
+  background: var(--rf-surface-2);
+  border: 1px solid transparent;
+  color: var(--rf-navy);
+}
+.btn-hud-secondary:hover {
+  background: var(--rf-navy-50);
+  border-color: #d5ddeb;
+}
+.btn-hud-dark {
+  background: var(--rf-navy);
+  border: 1px solid var(--rf-navy);
+  color: #ffffff;
+}
+.btn-hud-dark:hover { background: var(--rf-navy-700); }
+
+/* NEW: next steps (the views-per-session lever). Markup is in HTML edit 3. */
+.next-steps {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rf-border);
+}
+.next-steps-title {
+  margin: 0 0 .625rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rf-navy);
+}
+.next-steps-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.next-step-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 56px;
+  padding: .75rem 1rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border-strong);
+  border-radius: 10px;
+  color: var(--rf-navy);
+  font-weight: 700;
+  font-size: .9375rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.next-step-link small {
+  display: block;
+  margin-top: 2px;
+  font-size: .8125rem;
+  font-weight: 400;
+  color: var(--rf-muted);
+}
+.next-step-link::after {
+  content: "\2192";
+  flex: none;
+  color: var(--rf-gold-ink);
+  font-weight: 700;
+  transition: transform .15s ease;
+}
+.next-step-link:hover {
+  border-color: var(--rf-navy);
+  background: var(--rf-navy-50);
+}
+.next-step-link:hover::after { transform: translateX(3px); }
+
+/* Toast and back-to-top sit above the Mediavine mobile adhesion unit */
+.calc-toast-notification,
+.scroll-top {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 112px);
+}
+.scroll-top {
+  width: var(--rf-tap);
+  height: var(--rf-tap);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. TABLES
+   --------------------------------------------------------------------- */
+.table-card-container {
+  border-radius: var(--rf-radius);
+  border-color: var(--rf-border);
+}
+.table-responsive-wrapper,
+.reference-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.ref-table,
+:is(main, article) table:not([class]) {
+  width: 100%;
+  border-collapse: separate;   /* needed for sticky cells to keep their borders */
+  border-spacing: 0;
+  font-size: .9375rem;         /* 15px, was smaller */
+  line-height: 1.45;
+  color: var(--rf-text-2);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ref-table th,
+:is(main, article) table:not([class]) th {
+  padding: .75rem .875rem;
+  text-align: left;
+  vertical-align: bottom;
+  background: var(--rf-navy-50);
+  color: var(--rf-navy);
+  font-size: .875rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--rf-navy);
+}
+.ref-table td,
+:is(main, article) table:not([class]) td {
+  padding: .6875rem .875rem;
+  vertical-align: top;
+  background: var(--rf-surface);
+  border-bottom: 1px solid var(--rf-border);
+}
+.ref-table tbody tr:nth-child(even) td,
+:is(main, article) table:not([class]) tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+.ref-table tbody tr:last-child td { border-bottom: 0; }
+.ref-table td:first-child,
+:is(main, article) table:not([class]) td:first-child {
+  font-weight: 600;
+  color: var(--rf-navy);
+}
+/* Numeric columns: add class="num" in HTML (edit 4) */
+.ref-table :is(th, td).num,
+table :is(th, td)[data-num] {
+  text-align: right;
+  white-space: nowrap;
+}
+/* Highlighted rows: navy on gold-soft (16.3:1) plus a gold edge.
+   Replaces orange text on pale yellow (#d97706 on #fef3c7 = 2.86:1, failing). */
+table tr.highlight td,
+table td.highlight,
+table .highlight {
+  background: var(--rf-gold-soft);
+  color: var(--rf-navy);
+  font-weight: 600;
+}
+table tr.highlight td:first-child { box-shadow: inset 4px 0 0 var(--rf-gold); }
+table caption {
+  caption-side: bottom;
+  padding-top: .5rem;
+  text-align: left;
+  font-size: .8125rem;
+  color: var(--rf-muted);
+}
+@media (hover: hover) {
+  .ref-table tbody tr:hover td { background: #fffbeb; }
+}
+/* Sticky header only where it works: a wrapper with its own max-height.
+   A sticky thead inside an overflow-x wrapper otherwise sticks to the
+   wrapper, not the viewport. Add .is-tall to wrappers of tables over 12 rows. */
+.table-responsive-wrapper.is-tall,
+.reference-scroll.is-tall {
+  max-height: min(70vh, 40rem);
+  overflow: auto;
+}
+.is-tall .ref-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. DIRECTORY AND TOOL CARDS
+   --------------------------------------------------------------------- */
+/* 1 column below about 620px, 2 at 894px, 3 at 1280px. No more squeezed thirds. */
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: 1rem;
+}
+.dir-card,
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  height: 100%;
+  padding: 1.125rem 1.125rem 1rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+  box-shadow: 0 1px 2px rgba(11, 22, 40, .05);
+  color: var(--rf-text-2);
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+@media (hover: hover) {
+  .dir-card:hover,
+  .tool-card:hover {
+    border-color: var(--rf-navy);
+    box-shadow: var(--rf-shadow);
+    transform: translateY(-1px);
+  }
+}
+.dir-card-icon {               /* one tile size for emoji, flags or SVG alike */
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: var(--rf-navy-50);
+  color: var(--rf-navy);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.dir-card-icon svg { width: 1.25rem; height: 1.25rem; }
+.dir-card-title {
+  margin: 0;
+  padding-right: 1.5rem;       /* room for the arrow */
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--rf-navy);
+}
+/* If the title holds the link, make the whole card clickable */
+.dir-card-title a { color: inherit; text-decoration: none; }
+.dir-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.dir-card-desc {
+  margin: 0;
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--rf-muted);
+}
+/* Fixes "Surface CourseBinder LiftBase Course" */
+.dir-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  margin: auto 0 0;
+  padding: .5rem 0 0;
+  list-style: none;
+}
+.dir-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.625rem;
+  padding: .125rem .5rem;
+  border-radius: 6px;
+  background: var(--rf-surface-2);
+  border: 1px solid var(--rf-border);
+  color: var(--rf-text-2);
+  font-size: .8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dir-card-arrow {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.125rem;
+  color: var(--rf-gold-ink);
+}
+.tool-card-footer {
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid var(--rf-border);
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--rf-navy);
+}
+
+/* Filter chips */
+.directory-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-height: 40px;
+  padding: 0 .875rem;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border-strong);
+  background: var(--rf-surface);
+  color: var(--rf-text-2);
+  font-size: .9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.directory-chip:is(.active, .is-active, [aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--rf-navy);
+  border-color: var(--rf-navy);
+  color: #ffffff;
+}
+
+/* Search field: full width, never truncated, and 16px so iOS does not zoom */
+input[type="search"],
+#calculatorDirectorySearch,
+.blog-search-bar input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+input[type="search"]::placeholder { color: #64748b; }
+
+
+/* ---------------------------------------------------------------------
+   8. FAQ, STEPS, TOC, BREADCRUMB
+   --------------------------------------------------------------------- */
+.faq-item {
+  margin-bottom: .5rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+}
+.faq-item > :is(summary, button, h3, .faq-question) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: .875rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rf-navy);
+  cursor: pointer;
+}
+.faq-chevron {
+  flex: none;
+  color: var(--rf-gold-ink);
+  transition: transform .2s ease;
+}
+.faq-answer {
+  padding: 0 1rem 1rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--rf-text-2);
+}
+.step-card {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+}
+.hud-bento-card,
+.step-card { box-shadow: none; }
+
+.article-toc a,
+.article-toc-box a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .25rem .5rem;
+  border-radius: 6px;
+  color: var(--rf-text-2);
+  font-size: .9375rem;
+  text-decoration: none;
+}
+.article-toc a:hover,
+.article-toc-box a:hover {
+  background: var(--rf-navy-50);
+  color: var(--rf-navy);
+}
+
+.breadcrumb,
+.article-breadcrumb {
+  font-size: .875rem;          /* was 12px */
+  color: var(--rf-muted);
+}
+.breadcrumb a,
+.article-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--rf-text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rf-border-strong);
+  text-underline-offset: 3px;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. HEADER, LOGO, MOBILE MENU
+   --------------------------------------------------------------------- */
+.site-header { border-bottom: 1px solid var(--rf-border); }
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: var(--rf-tap);
+  text-decoration: none;
+}
+/* The "black blob": icon becomes a gold tile with a navy glyph.
+   Works if the glyph is an inline SVG using currentColor (HTML edit 6). */
+.nav-logo-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  background: var(--rf-gold);
+  color: var(--rf-navy);
+}
+.nav-logo-icon svg { width: 1.25rem; height: 1.25rem; }
+.nav-logo-text {
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -.01em;
+}
+.nav-toggle {
+  min-width: var(--rf-tap);
+  min-height: var(--rf-tap);
+}
+
+@media (max-width: 900px) {    /* matches site.css's own mobile-nav breakpoint */
+  .mobile-navigation-panel,
+  .mobile-menu {
+    max-height: calc(100dvh - var(--rf-header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .5rem 1rem 1.25rem;
+    background: var(--rf-surface);
+    border-top: 1px solid var(--rf-border);
+    box-shadow: 0 16px 32px rgba(11, 22, 40, .14);
+  }
+  .mobile-navigation-panel a,
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: .25rem;
+    border-bottom: 1px solid var(--rf-border);
+    color: var(--rf-navy);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mobile-navigation-panel :is(h3, h4, .nav-group-label, .footer-label),
+  .mobile-menu :is(h3, h4, .nav-group-label, .footer-label) {
+    margin: 1rem 0 .25rem;
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--rf-muted);
+  }
+  .mobile-navigation-panel a.mobile-nav-cta,
+  .mobile-menu a.mobile-nav-cta {
+    justify-content: center;
+    margin-top: 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--rf-gold);
+    color: var(--rf-navy);
+    font-weight: 700;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   10. FOOTER (one look for all three templates until HTML edit 7 merges them)
+   --------------------------------------------------------------------- */
+.site-footer {
+  background: var(--rf-navy);
+  color: #cbd5e1;              /* 12.2:1 */
+  font-size: .9375rem;
+}
+.site-footer :is(p, li, span, small) { color: inherit; }
+.site-footer a {
+  color: #e2e8f0;              /* 14.7:1 */
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--rf-gold);
+  text-underline-offset: 3px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1.4fr) repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 2rem 1.5rem;
+}
+.footer-brand p { max-width: 34ch; }
+.footer-label {
+  margin-bottom: .5rem;
+  color: #ffffff;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-col a,
+.footer-col ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: .9375rem;
+  color: #e2e8f0;
+}
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  color: #94a3b8;              /* 7.06:1 on navy */
+  font-size: .875rem;
+}
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+}
+.footer-bottom-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+
+/* ---------------------------------------------------------------------
+   11. BREAKPOINTS 1024 / 768 / 640 / 480
+   --------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-preview-card { max-width: 34rem; }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  :root { --rf-header-h: 60px; }
+  .section { padding-block: 2.25rem; }
+  .calc-form-card { border-radius: 14px; }
+  .answer-summary { font-size: 1rem; padding: .875rem 1rem; }
+
+  /* Tables: wide ones (4+ columns) scroll sideways, first column stays put */
+  .table-responsive-wrapper .ref-table:has(th:nth-child(4)),
+  .reference-scroll .ref-table:has(th:nth-child(4)) { min-width: 34rem; }
+  .table-responsive-wrapper .ref-table :is(th, td):first-child,
+  .reference-scroll .ref-table :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: 1px 0 0 var(--rf-border);
+  }
+  .is-tall .ref-table thead th:first-child { z-index: 3; }
+  .table-card-container { padding: .75rem; }
+
+  /* Filter chips: one swipeable row instead of three wrapped rows */
+  .section :has(> .directory-chip) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: .5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: .25rem;
+  }
+  .section :has(> .directory-chip)::-webkit-scrollbar { display: none; }
+  .directory-chip { scroll-snap-align: start; }
+
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Touch targets: 44px on touch-sized screens */
+  .breadcrumb a,
+  .article-breadcrumb a,
+  .article-toc a,
+  .article-toc-box a,
+  .footer-col a,
+  .footer-col ul a,
+  .footer-bottom-links a { min-height: var(--rf-tap); }
+}
+
+@media (max-width: 640px) {
+  .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .dir-card,
+  .tool-card { padding: 1rem; }
+
+  /* Primary actions full width; Copy and Share split the row under PDF */
+  .btn-primary,
+  .calc-btn.btn-primary,
+  .calc-btn[type="submit"] { width: 100%; }
+  .hud-actions-row > .btn-hud-dark { flex: 1 1 100%; order: -1; }
+  .hud-actions-row > .btn-hud-secondary { flex: 1 1 0; }
+
+  .next-steps-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .container { padding-inline: 1rem; }
+  .calc-field-control-row > .select-unit,
+  .calc-field-control-row > :has(> .select-unit) { min-width: 4.25rem; }
+  .hud-bento-grid,
+  .result-grid-2x2 { gap: .375rem; }
+  .hud-bento-card { padding: .625rem .75rem; }
+  .hud-bento-val,
+  .result-card-value { font-size: 1.125rem; }
+
+  /* Breadcrumb: one swipeable line, not three wrapped lines */
+  .breadcrumb,
+  .article-breadcrumb {
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .footer-grid { gap: 1.5rem 1rem; }
+}
+
+
+/* ---------------------------------------------------------------------
+   12. REDUCED MOTION
+   !important is justified here: it must beat transitions set at any
+   specificity in 6,800 lines of site.css. Durations go to .01ms, not 0,
+   so transitionend/animationend still fire for any JS that waits on them.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .dir-card:hover,
+  .tool-card:hover,
+  .next-step-link:hover::after { transform: none; }
+}
+
+/* ---------------------------------------------------------------------
+   13. REFRESH ADDITIONS (Dec 2026, repo-verified adjustments)
+   --------------------------------------------------------------------- */
+/* Cost page keeps ONE mode control: the tabs stay visible so tonnage
+   mode remains reachable; the duplicate checkbox was removed in HTML.
+   This reverses the .page-cost tab-hiding rule in section 4 above. */
+.page-cost .calc-mode-tabs { display: flex; }
+.calc-mode-btn { min-height: 44px; font-size: .9375rem; font-weight: 600; }
+.calc-mode-btn.active { background: var(--rf-navy); color: #ffffff; }
+
+/* Formula panel collapsed below the inputs' first screen */
+.formula-details { margin: 0 0 1rem; }
+.formula-details > summary {
+  display: flex; align-items: center; min-height: 44px; cursor: pointer;
+  font-weight: 700; color: var(--rf-navy); font-size: .9375rem;
+  padding: .25rem .5rem; border-radius: 8px;
+}
+.formula-details > summary:hover { background: var(--rf-navy-50); }
+
+/* Next-step block generated by js/product.js: full-width tappable rows */
+.bc-next { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--rf-border); border-radius: 14px; background: var(--rf-surface); }
+.bc-next h2 { font-size: 1.05rem; margin: 0 0 .35rem; }
+.bc-next p { margin: 0 0 .75rem; font-size: .9375rem; color: var(--rf-muted); }
+.bc-next-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem; }
+.bc-next-links a.next-step-link { min-height: 56px; }
+
+/* Directory featured (spotlight) cards: no styles existed in site.css */
+.spotlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); gap: 1rem; }
+.spotlight-card {
+  display: flex; flex-direction: column; gap: .5rem; height: 100%;
+  padding: 1.125rem; background: var(--rf-surface);
+  border: 1px solid var(--rf-border); border-top: 4px solid var(--rf-gold);
+  border-radius: var(--rf-radius); box-shadow: var(--rf-shadow);
+  color: var(--rf-text-2); text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+@media (hover: hover) { .spotlight-card:hover { border-color: var(--rf-navy); border-top-color: var(--rf-gold); transform: translateY(-1px); } }
+.spotlight-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.spotlight-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 10px; background: var(--rf-navy-50); font-size: 1.25rem; line-height: 1; }
+.dir-badge-featured {
+  display: inline-flex; align-items: center; min-height: 1.625rem;
+  padding: .125rem .625rem; border-radius: 999px;
+  background: var(--rf-gold-soft); color: var(--rf-gold-ink);
+  border: 1px solid #fde68a; font-size: .8125rem; font-weight: 700;
+}
+.spotlight-title { font-size: 1.125rem; font-weight: 700; color: var(--rf-navy); line-height: 1.3; }
+.spotlight-desc { font-size: .9375rem; line-height: 1.5; color: var(--rf-muted); }
+.spotlight-footer { margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--rf-border); display: flex; justify-content: space-between; align-items: center; font-size: .9375rem; font-weight: 700; color: var(--rf-navy); }
+
+/* Inputs: never below 16px (iOS zoom), 48px targets */
+.calc-clean-input, .calc-full-select, .directory-search,
+.calc-inputs input, .calc-inputs select,
+input[type="number"], input[type="text"], select {
+  font-size: 1rem;
+}
+.calc-clean-input, .calc-full-select { min-height: 48px; }
+
+/* Blog tools grid breakpoints (directory uses .dir-grid above) */
+.blog-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); gap: 1rem; }
