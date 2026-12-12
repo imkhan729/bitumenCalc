@@ -21,6 +21,26 @@
 - [How Much Asphalt Do I Need](https://www.bitumencalc.com/blog/how-much-asphalt-do-i-need/)
 - [All guides](https://www.bitumencalc.com/blog/)
 
+
+## New December 2026
+- [blog/what-is-bitumen](https://www.bitumencalc.com/blog/what-is-bitumen/)
+- [blog/bitumen-paint](https://www.bitumencalc.com/blog/bitumen-paint/)
+- [blog/bitumen-vs-asphalt](https://www.bitumencalc.com/blog/bitumen-vs-asphalt/)
+- [blog/bitumen-density-chart](https://www.bitumencalc.com/blog/bitumen-density-chart/)
+- [blog/bitumen-waterproofing](https://www.bitumencalc.com/blog/bitumen-waterproofing/)
+- [blog/asphalt-price](https://www.bitumencalc.com/blog/asphalt-price/)
+- [blog/how-much-does-asphalt-weigh](https://www.bitumencalc.com/blog/how-much-does-asphalt-weigh/)
+- [blog/vg-30-bitumen](https://www.bitumencalc.com/blog/vg-30-bitumen/)
+- [blog/marshall-test](https://www.bitumencalc.com/blog/marshall-test/)
+- [blog/penetration-test-bitumen](https://www.bitumencalc.com/blog/penetration-test-bitumen/)
+- [blog/cutback-bitumen](https://www.bitumencalc.com/blog/cutback-bitumen/)
+- [calculators/sealcoat-calculator](https://www.bitumencalc.com/calculators/sealcoat-calculator/)
+- [calculators/prime-coat-calculator](https://www.bitumencalc.com/calculators/prime-coat-calculator/)
+- [calculators/bitumen-drum-calculator](https://www.bitumencalc.com/calculators/bitumen-drum-calculator/)
+- [calculators/road-boq-calculator](https://www.bitumencalc.com/calculators/road-boq-calculator/)
+- [calculators/chip-seal-calculator](https://www.bitumencalc.com/calculators/chip-seal-calculator/)
+- [calculators/parking-lot-asphalt-calculator](https://www.bitumencalc.com/calculators/parking-lot-asphalt-calculator/)
+
 ## Notes
 - Estimates are for planning; confirm density, binder content and prices against the job mix formula and local supplier quotes.
 - Last updated December 2026.
