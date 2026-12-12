@@ -280,6 +280,9 @@
 
                         <div class="input-set">
                             <div class="input-set-title">Application Settings</div>
+                            <div class="field"><label for="tackBasis">Rate Basis (what your spec rate means)</label>
+                                <select id="tackBasis"><option value="undiluted" selected>Undiluted emulsion as supplied</option><option value="residual">Residual bitumen</option><option value="diluted">Diluted mixture as sprayed</option></select>
+                                <div class="field-hint">Rates are by volume (L/m²). Defaults below are illustrative — enter your specification and product data sheet values.</div></div>
                             <div class="field">
                                 <label for="tackRate">Application Rate (L/m²)</label>
                                 <input type="number" id="tackRate" value="0.3" min="0.05" max="2" step="0.05" />
@@ -289,6 +292,10 @@
                                 <label for="tackConc">Emulsion Residual Bitumen Content (%)</label>
                                 <input type="number" id="tackConc" value="60" min="10" max="100" step="1" />
                                 <div class="field-hint">CSS-1h typical: 57–65%. Check product data sheet.</div>
+                            </div>
+                            <div class="field"><label for="tackDilution">Dilution: water parts per 1 part emulsion</label>
+                                <input type="number" id="tackDilution" value="0" min="0" max="5" step="0.1" />
+                                <div class="field-hint">0 = undiluted. 1 = 1:1 dilution. Only used for diluted-mixture basis/output.</div>
                             </div>
                         </div>
 
@@ -345,6 +352,10 @@
                                     <div class="result-card-sub" id="tackResBitumenSub"></div>
                                 </div>
                             </div>
+                            <div class="result-card"><div class="result-card-icon orange">🧪</div><div class="result-card-body">
+                                    <div class="result-card-label">Total Diluted Mixture to Spray</div>
+                                    <div class="result-card-value" id="tackResDiluted">—</div>
+                                    <div class="result-card-sub" id="tackResRates"></div></div></div>
                             <div class="result-card" id="tackResCostCard" style="display:none;">
                                 <div class="result-card-icon yellow">💵</div>
                                 <div class="result-card-body">
@@ -754,8 +765,16 @@
                 return;
             }
 
-            const emulsionL = areaSqM * rate;
-            const residualL = emulsionL * (conc / 100);
+            const basis = document.getElementById('tackBasis').value;
+            const dil = Math.max(0, parseFloat(document.getElementById('tackDilution').value) || 0);
+            const resFrac = conc / 100;
+            let residualRate, undilutedRate, dilutedRate;
+            if (basis === 'residual') { residualRate = rate; undilutedRate = rate / resFrac; dilutedRate = undilutedRate * (1 + dil); }
+            else if (basis === 'diluted') { dilutedRate = rate; undilutedRate = rate / (1 + dil); residualRate = undilutedRate * resFrac; }
+            else { undilutedRate = rate; residualRate = rate * resFrac; dilutedRate = rate * (1 + dil); }
+            const emulsionL = areaSqM * undilutedRate;
+            const residualL = areaSqM * residualRate;
+            const dilutedL = areaSqM * dilutedRate;
             const residualKg = residualL * 1.03; // approx density of bitumen ~1030 kg/m³
 
             document.getElementById('tack-empty').style.display = 'none';
@@ -763,9 +782,11 @@
 
             document.getElementById('tackResArea').textContent = areaSqM.toFixed(1) + ' m²';
             document.getElementById('tackResEmulsion').textContent = emulsionL.toFixed(1) + ' L';
-            document.getElementById('tackResEmulsionSub').textContent = 'at ' + rate + ' L/m²';
+            document.getElementById('tackResEmulsionSub').textContent = 'undiluted emulsion at ' + undilutedRate.toFixed(3) + ' L/m² (' + (undilutedRate*0.22097).toFixed(3) + ' gal/yd²)';
             document.getElementById('tackResBitumen').textContent = residualL.toFixed(1) + ' L';
             document.getElementById('tackResBitumenSub').textContent = '≈ ' + residualKg.toFixed(0) + ' kg residual bitumen';
+            document.getElementById('tackResDiluted').textContent = dilutedL.toFixed(1) + ' L';
+            document.getElementById('tackResRates').textContent = 'Residual ' + residualRate.toFixed(3) + ' L/m² (' + (residualRate*0.22097).toFixed(3) + ' gal/yd²) · diluted ' + dilutedRate.toFixed(3) + ' L/m² · volume basis';
 
             const costCard = document.getElementById('tackResCostCard');
             if (price > 0) {
@@ -797,7 +818,21 @@
             document.getElementById('tack-data').style.display = 'none';
         }
     </script>
+<section data-assumptions-box><h2>Assumptions &amp; sources</h2><p>Volume = area × rate on the selected basis (residual / undiluted emulsion / diluted mixture, by volume). Residue % and dilution defaults are illustrative — enter specification and product data sheet values.</p><p>Checked December 2026. Limitation: planning estimate only — confirm density, rates and prices against your project specification, mix design and supplier before ordering.</p></section>
+<nav aria-label="Related clusters" data-cluster-links><h2>Related tools &amp; guides</h2>
+<p><strong>Quantity:</strong> <a href="/calculators/asphalt-tonnage-calculator/">tonnage</a> · <a href="/calculators/square-feet-to-tons-calculator/">sq ft to tons</a> · <a href="/calculators/asphalt-millings-calculator/">millings</a> · <a href="/calculators/road-boq-calculator/">road BOQ</a> · <a href="/calculators/bitumen-drum-calculator/">drums</a></p>
+<p><strong>Sprays:</strong> <a href="/calculators/tack-coat-calculator/">tack coat</a> · <a href="/calculators/prime-coat-calculator/">prime coat</a> · <a href="/calculators/chip-seal-calculator/">chip seal</a> · <a href="/calculators/sealcoat-calculator/">sealcoat</a></p>
+<p><strong>Properties:</strong> <a href="/blog/what-is-bitumen/">what is bitumen</a> · <a href="/blog/bitumen-vs-asphalt/">bitumen vs asphalt</a> · <a href="/blog/bitumen-density-chart/">density chart</a> · <a href="/blog/vg-30-bitumen/">grades</a> · <a href="/blog/bitumen-paint/">bitumen paint</a></p>
+<p><strong>Testing:</strong> <a href="/blog/marshall-test/">Marshall test</a> · <a href="/blog/penetration-test-bitumen/">penetration test</a> · <a href="/blog/cutback-bitumen/">cutback bitumen</a></p></nav>
 </main>
+<script>/* GA4 calculator events (tool_path only, no input values) */
+(function(){var started=false;function ev(n,x){if(window.gtag)gtag('event',n,Object.assign({tool_path:location.pathname},x||{}));}
+document.addEventListener('input',function(e){if(!started&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;ev('calculator_start');}},true);
+document.addEventListener('click',function(e){var t=e.target.closest('button,a');if(!t)return;var s=(t.textContent||'').toLowerCase();
+if(/calculat|convert|estimate/.test(s))ev('calculator_complete');
+if(/copy/.test(s))ev('result_copy');
+if(t.tagName==='A'&&t.hostname===location.hostname&&t.pathname!==location.pathname)ev('internal_cta_click',{destination_path:t.pathname});},true);})();
+</script>
 </body>
 
 </html>

@@ -54,6 +54,12 @@
 <div class="faq-list"><div class="faq-item"><button class="faq-q" type="button">How many drums in 1 tonne of bitumen?<span class="faq-icon">+</span></button><div class="faq-a"><p>About 5.6 drums of 180 kg, or exactly 5 drums of 200 kg.</p></div></div><div class="faq-item"><button class="faq-q" type="button">What is the weight of a bitumen drum?<span class="faq-icon">+</span></button><div class="faq-a"><p>Common net weights are 180 kg and 200 kg; gross weight is roughly 15–20 kg more for the steel drum.</p></div></div><div class="faq-item"><button class="faq-q" type="button">How many litres in a 180 kg drum of bitumen?<span class="faq-icon">+</span></button><div class="faq-a"><p>At 1,020 kg/m³, about 176 litres at 25 °C.</p></div></div><div class="faq-item"><button class="faq-q" type="button">How much bitumen in 100 drums?<span class="faq-icon">+</span></button><div class="faq-a"><p>18 tonnes if 180 kg drums, 20 tonnes if 200 kg drums.</p></div></div></div>
 <h2>Related tools and guides</h2><ul><li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt Tonnage Calculator</a></li><li><a href="/calculators/tack-coat-calculator/">Tack Coat Calculator</a></li><li><a href="/blog/prime-coat-vs-tack-coat/">Prime Coat vs Tack Coat</a></li><li><a href="/blog/asphalt-density-guide/">Asphalt Density Guide</a></li><li><a href="/blog/bitumen-density-chart/">Bitumen Density Chart</a></li><li><a href="/calculators/road-boq-calculator/">Road BOQ Calculator</a></li></ul>
 </div></section>
+<section data-assumptions-box><h2>Assumptions &amp; sources</h2><p>Drums = mass ÷ drum net weight; litres = mass ÷ density. Drum weights/density are illustrative — enter supplier values.</p><p>Checked December 2026. Limitation: planning estimate only — confirm density, rates and prices against your project specification, mix design and supplier before ordering.</p></section>
+<nav aria-label="Related clusters" data-cluster-links><h2>Related tools &amp; guides</h2>
+<p><strong>Quantity:</strong> <a href="/calculators/asphalt-tonnage-calculator/">tonnage</a> · <a href="/calculators/square-feet-to-tons-calculator/">sq ft to tons</a> · <a href="/calculators/asphalt-millings-calculator/">millings</a> · <a href="/calculators/road-boq-calculator/">road BOQ</a> · <a href="/calculators/bitumen-drum-calculator/">drums</a></p>
+<p><strong>Sprays:</strong> <a href="/calculators/tack-coat-calculator/">tack coat</a> · <a href="/calculators/prime-coat-calculator/">prime coat</a> · <a href="/calculators/chip-seal-calculator/">chip seal</a> · <a href="/calculators/sealcoat-calculator/">sealcoat</a></p>
+<p><strong>Properties:</strong> <a href="/blog/what-is-bitumen/">what is bitumen</a> · <a href="/blog/bitumen-vs-asphalt/">bitumen vs asphalt</a> · <a href="/blog/bitumen-density-chart/">density chart</a> · <a href="/blog/vg-30-bitumen/">grades</a> · <a href="/blog/bitumen-paint/">bitumen paint</a></p>
+<p><strong>Testing:</strong> <a href="/blog/marshall-test/">Marshall test</a> · <a href="/blog/penetration-test-bitumen/">penetration test</a> · <a href="/blog/cutback-bitumen/">cutback bitumen</a></p></nav>
 </main>
 <!-- SHARED FOOTER -->
 <footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="nav-logo" href="/"><span class="nav-logo-icon">B</span><span class="nav-logo-text">Bitumen<span>Calc</span></span></a><p>Practical pavement estimates.<br/>Clear inputs. Transparent formulas.</p><a href="/editorial-policy/">How we check our calculations →</a></div><div class="footer-col"><p class="footer-label">Popular calculators</p><ul><li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt tonnage</a></li><li><a href="/calculators/asphalt-cost-calculator/">Project cost</a></li><li><a href="/calculators/road-asphalt-calculator/">Road quantity</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div class="footer-col"><p class="footer-label">Resources</p><ul><li><a href="/blog/">Engineering guides</a></li><li><a href="/blog/asphalt-density-guide/">Density reference</a></li><li><a href="/blog/asphalt-thickness-guide/">Thickness guide</a></li><li><a href="/authors/jimmy/">Author</a></li></ul></div><div class="footer-col"><p class="footer-label">BitumenCalc</p><ul><li><a href="/about-us/">About us</a></li><li><a href="/contact-us/">Contact</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/disclaimer/">Calculator limitations</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 BitumenCalc</p><div class="footer-bottom-links">
@@ -64,6 +70,14 @@
 
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop">↑</button>
 <script src="/js/app.min.js?v=20261209b"></script>
+<script>/* GA4 calculator events (tool_path only, no input values) */
+(function(){var started=false;function ev(n,x){if(window.gtag)gtag('event',n,Object.assign({tool_path:location.pathname},x||{}));}
+document.addEventListener('input',function(e){if(!started&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;ev('calculator_start');}},true);
+document.addEventListener('click',function(e){var t=e.target.closest('button,a');if(!t)return;var s=(t.textContent||'').toLowerCase();
+if(/calculat|convert|estimate/.test(s))ev('calculator_complete');
+if(/copy/.test(s))ev('result_copy');
+if(t.tagName==='A'&&t.hostname===location.hostname&&t.pathname!==location.pathname)ev('internal_cta_click',{destination_path:t.pathname});},true);})();
+</script>
 </body>
 </html>
 

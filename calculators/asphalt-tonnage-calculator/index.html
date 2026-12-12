@@ -1230,6 +1230,12 @@
 
     <div class="container container-sm"><p>Reference: <a href="/blog/asphalt-density-guide/">asphalt density chart by mix type</a> · <a href="/blog/bitumen-content-asphalt-guide/">asphalt binder content guide</a></p></div>
 <div class="container container-sm"><p><em>Last updated December 2026. Core formula: tonnes = length × width × compacted thickness × density ÷ 1,000. Default densities and binder contents follow published mix-design practice (Asphalt Institute MS-2; density testing per ASTM D2726 / AASHTO T166). Confirm against your project specification before ordering.</em></p></div>
+<section data-assumptions-box><h2>Assumptions &amp; sources</h2><p>Mass = volume × compacted density; binder = mass × binder %. Density/binder defaults are illustrative — enter mix-design values.</p><p>Checked December 2026. Limitation: planning estimate only — confirm density, rates and prices against your project specification, mix design and supplier before ordering.</p></section>
+<nav aria-label="Related clusters" data-cluster-links><h2>Related tools &amp; guides</h2>
+<p><strong>Quantity:</strong> <a href="/calculators/asphalt-tonnage-calculator/">tonnage</a> · <a href="/calculators/square-feet-to-tons-calculator/">sq ft to tons</a> · <a href="/calculators/asphalt-millings-calculator/">millings</a> · <a href="/calculators/road-boq-calculator/">road BOQ</a> · <a href="/calculators/bitumen-drum-calculator/">drums</a></p>
+<p><strong>Sprays:</strong> <a href="/calculators/tack-coat-calculator/">tack coat</a> · <a href="/calculators/prime-coat-calculator/">prime coat</a> · <a href="/calculators/chip-seal-calculator/">chip seal</a> · <a href="/calculators/sealcoat-calculator/">sealcoat</a></p>
+<p><strong>Properties:</strong> <a href="/blog/what-is-bitumen/">what is bitumen</a> · <a href="/blog/bitumen-vs-asphalt/">bitumen vs asphalt</a> · <a href="/blog/bitumen-density-chart/">density chart</a> · <a href="/blog/vg-30-bitumen/">grades</a> · <a href="/blog/bitumen-paint/">bitumen paint</a></p>
+<p><strong>Testing:</strong> <a href="/blog/marshall-test/">Marshall test</a> · <a href="/blog/penetration-test-bitumen/">penetration test</a> · <a href="/blog/cutback-bitumen/">cutback bitumen</a></p></nav>
 </main>
 
 <!-- SHARED FOOTER -->
@@ -1615,6 +1621,14 @@
     initUnifiedCalculator();
   }
 })();
+</script>
+<script>/* GA4 calculator events (tool_path only, no input values) */
+(function(){var started=false;function ev(n,x){if(window.gtag)gtag('event',n,Object.assign({tool_path:location.pathname},x||{}));}
+document.addEventListener('input',function(e){if(!started&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;ev('calculator_start');}},true);
+document.addEventListener('click',function(e){var t=e.target.closest('button,a');if(!t)return;var s=(t.textContent||'').toLowerCase();
+if(/calculat|convert|estimate/.test(s))ev('calculator_complete');
+if(/copy/.test(s))ev('result_copy');
+if(t.tagName==='A'&&t.hostname===location.hostname&&t.pathname!==location.pathname)ev('internal_cta_click',{destination_path:t.pathname});},true);})();
 </script>
 </body>
 </html>

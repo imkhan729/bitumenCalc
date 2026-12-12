@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="msapplication-TileColor" content="#f59e0b" />
 <meta name="theme-color" content="#f59e0b" />
-<title>Square Feet to Tons Asphalt Calculator | Free Converter</title>
+<title>Square Feet to Tons Calculator — US Short Tons of Asphalt</title>
   <meta name="description" content="Convert square feet of asphalt to tons instantly. Accurate formulas for 1.5, 2, 2.5, 3, and 4 inch compacted depths using 145 lb/ft³ density." />
     <meta name="author" content="BitumenCalc" />
 <link rel="canonical" href="https://www.bitumencalc.com/calculators/square-feet-to-tons-calculator/" />
@@ -402,7 +402,7 @@
       <div class="step-card">
         <div class="step-num">3</div>
         <h3>Quick Rule of Thumb</h3>
-        <p>At 145 lb/ft³, a simplified rule: <strong>~0.0606 tons per sq ft per inch</strong> of thickness. For a 2-inch layer: multiply sq ft × 0.0121. For a 3-inch layer: sq ft × 0.0182. These shortcuts work for quick mental estimates. For precise binder/aggregate breakdown, use the full <a href="/calculators/asphalt-tonnage-calculator/">Asphalt Tonnage Calculator</a>.</p>
+        <p>At 145 lb/ft³, a simplified rule: <strong>~0.00604 short tons per sq ft per inch</strong> of thickness. For a 2-inch layer: multiply sq ft × 0.0121. For a 3-inch layer: sq ft × 0.0182. These shortcuts work for quick mental estimates. For precise binder/aggregate breakdown, use the full <a href="/calculators/asphalt-tonnage-calculator/">Asphalt Tonnage Calculator</a>.</p>
       </div>
     </div>
     <div class="info-box" style="margin-top:2rem;">
@@ -415,6 +415,10 @@
   </div>
 </section>
 
+<div class="info-box" style="margin-top:2rem;"><strong style="color:var(--text);display:block;margin-bottom:.25rem;">Reference: short tons per 1,000 sq ft at 145 lb/ft³</strong>
+ <table><thead><tr><th>Thickness</th><th>1.5 in</th><th>2 in</th><th>2.5 in</th><th>3 in</th><th>4 in</th></tr></thead>
+ <tbody><tr><td>Short tons</td><td>9.06</td><td>12.08</td><td>15.10</td><td>18.13</td><td>24.17</td></tr></tbody></table>
+ <p style="margin:0;">Shortcut: short tons = sq ft × inches × 0.00604 at 145 lb/ft³. For area-only bitumen quantity see the <a href="/calculators/bitumen-square-feet-calculator/">bitumen square feet calculator</a> (different intent: binder quantity, not mix tonnage).</p></div>
 <!-- APPLICATIONS SECTION -->
 <section class="section">
   <div class="container">
@@ -585,6 +589,12 @@
             </p>
         </div>
     </section>
+<section data-assumptions-box><h2>Assumptions &amp; sources</h2><p>Short tons = sq ft × thickness (in) ÷ 12 × density (lb/ft³) ÷ 2,000. 145 lb/ft³ default is illustrative for dense HMA — enter plant mix density.</p><p>Checked December 2026. Limitation: planning estimate only — confirm density, rates and prices against your project specification, mix design and supplier before ordering.</p></section>
+<nav aria-label="Related clusters" data-cluster-links><h2>Related tools &amp; guides</h2>
+<p><strong>Quantity:</strong> <a href="/calculators/asphalt-tonnage-calculator/">tonnage</a> · <a href="/calculators/square-feet-to-tons-calculator/">sq ft to tons</a> · <a href="/calculators/asphalt-millings-calculator/">millings</a> · <a href="/calculators/road-boq-calculator/">road BOQ</a> · <a href="/calculators/bitumen-drum-calculator/">drums</a></p>
+<p><strong>Sprays:</strong> <a href="/calculators/tack-coat-calculator/">tack coat</a> · <a href="/calculators/prime-coat-calculator/">prime coat</a> · <a href="/calculators/chip-seal-calculator/">chip seal</a> · <a href="/calculators/sealcoat-calculator/">sealcoat</a></p>
+<p><strong>Properties:</strong> <a href="/blog/what-is-bitumen/">what is bitumen</a> · <a href="/blog/bitumen-vs-asphalt/">bitumen vs asphalt</a> · <a href="/blog/bitumen-density-chart/">density chart</a> · <a href="/blog/vg-30-bitumen/">grades</a> · <a href="/blog/bitumen-paint/">bitumen paint</a></p>
+<p><strong>Testing:</strong> <a href="/blog/marshall-test/">Marshall test</a> · <a href="/blog/penetration-test-bitumen/">penetration test</a> · <a href="/blog/cutback-bitumen/">cutback bitumen</a></p></nav>
 </main>
 
 <!-- FOOTER -->
@@ -656,6 +666,14 @@
       window.BitCalc.setDefaults({ bitumenContent: 5.5, density: 2320 });
     }
   });
+</script>
+<script>/* GA4 calculator events (tool_path only, no input values) */
+(function(){var started=false;function ev(n,x){if(window.gtag)gtag('event',n,Object.assign({tool_path:location.pathname},x||{}));}
+document.addEventListener('input',function(e){if(!started&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;ev('calculator_start');}},true);
+document.addEventListener('click',function(e){var t=e.target.closest('button,a');if(!t)return;var s=(t.textContent||'').toLowerCase();
+if(/calculat|convert|estimate/.test(s))ev('calculator_complete');
+if(/copy/.test(s))ev('result_copy');
+if(t.tagName==='A'&&t.hostname===location.hostname&&t.pathname!==location.pathname)ev('internal_cta_click',{destination_path:t.pathname});},true);})();
 </script>
 </body>
 </html>

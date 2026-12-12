@@ -124,7 +124,7 @@
       "name": "How accurate are these estimates?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The formulas are mathematically exact based on your inputs. Accuracy depends on how representative your density and bitumen content values are for your specific mix. For budgeting and early-stage planning, estimates are typically within ±5–10%. For final procurement, always use laboratory-tested mix design values and consult a licensed engineer."
+        "text": "The formulas are mathematically exact based on your inputs. Accuracy depends on how representative your density and bitumen content values are for your specific mix. Result accuracy depends entirely on the density, thickness and binder values entered; no fixed accuracy percentage is claimed. For final procurement, always use laboratory-tested mix design values and consult a licensed engineer."
       }
     },
     {
@@ -1208,7 +1208,7 @@
           <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
         </div>
         <div class="transparency-text">
-          <h4>Transparent Assumptions by Civil Engineers</h4>
+          <h4>Transparent Assumptions &amp; Sources</h4>
           <p>Our mathematical models are fully verifiable. Density and binder content defaults are based on standard dense-graded wearing courses, and all parameters can be adjusted for your specific laboratory mix design.</p>
         </div>
       </div>
@@ -1470,7 +1470,7 @@
             <svg class="faq-chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <div class="faq-answer">
-            The formulas are mathematically exact based on your inputs. Accuracy depends on how representative your density and bitumen content values are for your specific mix. For budgeting and early-stage planning, estimates are typically within ±5–10%. For final procurement, always use laboratory-tested mix design values and consult a licensed engineer.
+            The formulas are mathematically exact based on your inputs. Accuracy depends on how representative your density and bitumen content values are for your specific mix. Result accuracy depends entirely on the density, thickness and binder values entered; no fixed accuracy percentage is claimed. For final procurement, always use laboratory-tested mix design values and consult a licensed engineer.
           </div>
         </details>
 
@@ -1528,7 +1528,17 @@
 
     <div class="container container-sm"><p>Guides: <a href="/blog/asphalt-density-guide/">asphalt density chart</a> · <a href="/blog/bitumen-content-asphalt-guide/">binder content</a> · <a href="/blog/asphalt-thickness-guide/">thickness guide</a></p></div>
 <div class="container container-sm"><p><em>Last updated December 2026. Core formula: tonnes = length × width × compacted thickness × density ÷ 1,000. Default densities and binder contents follow published mix-design practice (Asphalt Institute MS-2; density testing per ASTM D2726 / AASHTO T166). Confirm against your project specification before ordering.</em></p></div>
-</main>
+<section class="section" id="task-navigator"><div class="container"><div class="section-header"><div class="label">Start by task</div><h2>What do you need to calculate?</h2></div>
+ <ul>
+ <li><a href="/calculators/asphalt-tonnage-calculator/">Asphalt tonnage</a></li>
+ <li><a href="/calculators/square-feet-to-tons-calculator/">Square feet to tons</a></li>
+ <li><a href="/calculators/asphalt-millings-calculator/">Asphalt millings</a></li>
+ <li><a href="/calculators/tack-coat-calculator/">Tack coat</a></li>
+ <li><a href="/calculators/sealcoat-calculator/">Sealcoat</a></li>
+ <li><a href="/blog/asphalt-price/">Asphalt price</a></li>
+ <li><a href="/blog/what-is-bitumen/">What is bitumen</a></li>
+ <li><a href="/blog/vg-30-bitumen/">Bitumen grades</a></li></ul></div></section>
+ </main>
 
 <!-- Circular Back to Top Button -->
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop" type="button">
@@ -2033,6 +2043,14 @@
     initUnifiedCalculator();
   }
 })();
+</script>
+<script>/* GA4 calculator events (tool_path only, no input values) */
+(function(){var started=false;function ev(n,x){if(window.gtag)gtag('event',n,Object.assign({tool_path:location.pathname},x||{}));}
+document.addEventListener('input',function(e){if(!started&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;ev('calculator_start');}},true);
+document.addEventListener('click',function(e){var t=e.target.closest('button,a');if(!t)return;var s=(t.textContent||'').toLowerCase();
+if(/calculat|convert|estimate/.test(s))ev('calculator_complete');
+if(/copy/.test(s))ev('result_copy');
+if(t.tagName==='A'&&t.hostname===location.hostname&&t.pathname!==location.pathname)ev('internal_cta_click',{destination_path:t.pathname});},true);})();
 </script>
 </body>
 </html>

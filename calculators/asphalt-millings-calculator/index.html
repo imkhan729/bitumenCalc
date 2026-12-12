@@ -19,7 +19,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#f59e0b" name="msapplication-TileColor"/>
 <meta content="#f59e0b" name="theme-color"/>
-<title>Asphalt Millings Calculator — Tons, Coverage &amp; Cost</title>
+<title>Asphalt Millings Calculator — Tons, Yards &amp; Coverage</title>
 <meta content="1 short ton of asphalt millings covers about 48 ft² at 4 inches deep. Calculate RAP millings tons, volume, coverage and cost for driveways and farm roads." name="description"/>
 <meta content="BitumenCalc" name="author"/>
 <link href="https://www.bitumencalc.com/calculators/asphalt-millings-calculator/" rel="canonical"/>
@@ -30,7 +30,7 @@
 <meta content="website" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://www.bitumencalc.com/calculators/asphalt-millings-calculator/" property="og:url"/>
-<meta content="Asphalt Millings Calculator — Tons, Coverage &amp; Cost" property="og:title"/>
+<meta content="Asphalt Millings Calculator — Tons, Yards &amp; Coverage" property="og:title"/>
 <meta content="1 short ton of asphalt millings covers about 48 ft² at 4 inches deep. Calculate RAP millings tons, volume, coverage and cost for driveways and farm roads." property="og:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -40,7 +40,7 @@
 <!-- Twitter Card -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@BitumenCalc" name="twitter:creator"/>
-<meta content="Asphalt Millings Calculator — Tons, Coverage &amp; Cost" name="twitter:title"/>
+<meta content="Asphalt Millings Calculator — Tons, Yards &amp; Coverage" name="twitter:title"/>
 <meta content="1 short ton of asphalt millings covers about 48 ft² at 4 inches deep. Calculate RAP millings tons, volume, coverage and cost for driveways and farm roads." name="twitter:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" name="twitter:image"/>
 <meta content="BitumenCalc tool and guide preview image" name="twitter:image:alt"/>
@@ -115,7 +115,7 @@
       "name": "How much do asphalt millings cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Asphalt millings are significantly cheaper than new asphalt. Typical prices range from $10–$30 per ton depending on location and availability. In areas with active road rehabilitation programs, millings may be available free or at very low cost from local highway departments. Delivery costs can add $30–$80 per load. Compacted millings are also much cheaper to install than new asphalt — approximately $1–$3 per square foot versus $3–$7 per square foot for new asphalt."
+        "text": "Millings pricing varies widely by region, availability and haul distance, so no universal price range is assumed here — enter your local quote in the cost field above. Typical prices range from $10–$30 per ton depending on location and availability. In areas with active road rehabilitation programs, millings may be available free or at very low cost from local highway departments. Delivery costs can add $30–$80 per load. Compacted millings are also much cheaper to install than new asphalt — approximately $1–$3 per square foot versus $3–$7 per square foot for new asphalt."
       }
     },
     {
@@ -123,7 +123,7 @@
       "name": "Do asphalt millings harden over time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Asphalt millings compact and \"self-seal\" over time as the residual bitumen in the material is activated by traffic and heat. After several months of use and exposure to summer heat, a well-compacted millings surface becomes semi-rigid and sheds water more effectively. Applying a light coat of tack coat or cutback bitumen after final compaction can accelerate this hardening process for high-traffic areas."
+        "text": "Yes. Asphalt millings compact and \"self-seal\" over time as the residual bitumen in the material is activated by traffic and heat. After several months of use and exposure to summer heat, a well-compacted millings surface becomes semi-rigid and sheds water more effectively. Any surface treatment over millings should follow your project specification and the product manufacturer guidance."
       }
     },
     {
@@ -565,6 +565,14 @@
                 <option value="custom">Custom Mix Design</option>
               </select>
               <span class="calc-field-sub" style="margin-top: 4px;">Preselects recommended binder % and laboratory compacted density based on industry standards.</span>
+              <div class="field-grid-2col" style="margin-top:14px;">
+                <div class="calc-field"><label for="densityBasis" class="calc-field-label">Density Basis</label>
+                  <select id="densityBasis" class="calc-full-select"><option selected value="compacted">Compacted (finished layer)</option><option value="loose">Loose (as delivered)</option></select>
+                  <span class="calc-field-sub">Mass = compacted dimensions × compacted density. Loose volume is shown separately for ordering.</span></div>
+                <div class="calc-field"><label for="looseDensity" class="calc-field-label">Loose Density (illustrative default)</label>
+                  <input id="looseDensity" inputmode="decimal" min="500" step="10" type="number" value="1600" class="calc-clean-input" />
+                  <span class="calc-field-sub">kg/m³ as delivered — replace with supplier value.</span></div>
+              </div>
             </div>
 
             <div class="field-grid-2col" style="margin-top: 14px;">
@@ -734,7 +742,7 @@
                     <div class="hud-bento-sub">Pavement volume<br/>(L × W × T)</div>
                   </div>
                 </div>
-                <div class="hud-bento-val" id="resVolume">0.000 m³</div>
+                <div class="hud-bento-val" id="resVolume">0.000 m³</div><div class="hud-bento-sub" id="resLooseVolume"></div>
               </div>
 
               <!-- Tile 3: Binder (Bitumen) -->
@@ -964,7 +972,7 @@
 <div class="pillar-card">
 <div class="pillar-icon" style="background:var(--gold-50);">🏠</div>
 <h3>Driveways &amp; Parking Areas</h3>
-<p>Compacted asphalt millings make an excellent driveway surface at a fraction of new asphalt cost. A standard double driveway (60 m²) at 100 mm compacted depth requires approximately <strong>11 tonnes of millings</strong> (1 truck load). Over 6–12 months, the residual bitumen binds under traffic and heat, producing a semi-rigid surface. Cost is typically <strong>$0.50–$1.50/sq ft installed</strong> versus $3–7/sq ft for new asphalt. Use the <a href="/calculators/asphalt-cost-calculator/">Cost Calculator</a> to compare options.</p>
+<p>Compacted asphalt millings make an excellent driveway surface at a fraction of new asphalt cost. A standard double driveway (60 m²) at 100 mm compacted depth requires approximately <strong>11 tonnes of millings</strong> (1 truck load). Over 6–12 months, the residual bitumen binds under traffic and heat, producing a semi-rigid surface. Installed cost varies by region and haul distance; compare local quotes. Use the <a href="/calculators/asphalt-cost-calculator/">Cost Calculator</a> to compare options.</p>
 </div>
 <div class="pillar-card">
 <div class="pillar-icon" style="background:var(--sky-light);">🛤️</div>
@@ -1062,11 +1070,11 @@
 </details>
 <details class="question">
 <summary>How much do asphalt millings cost? </summary>
-<div class="question-answer"><p>Asphalt millings are significantly cheaper than new asphalt. Typical prices range from $10–$30 per ton depending on location and availability. In areas with active road rehabilitation programs, millings may be available free or at very low cost from local highway departments. Delivery costs can add $30–$80 per load. Compacted millings are also much cheaper to install than new asphalt — approximately $1–$3 per square foot versus $3–$7 per square foot for new asphalt.</p></div>
+<div class="question-answer"><p>Millings pricing varies widely by region, availability and haul distance, so no universal price range is assumed here — enter your local quote in the cost field above. Typical prices range from $10–$30 per ton depending on location and availability. In areas with active road rehabilitation programs, millings may be available free or at very low cost from local highway departments. Delivery costs can add $30–$80 per load. Compacted millings are also much cheaper to install than new asphalt — approximately $1–$3 per square foot versus $3–$7 per square foot for new asphalt.</p></div>
 </details>
 <details class="question">
 <summary>Do asphalt millings harden over time? </summary>
-<div class="question-answer"><p>Yes. Asphalt millings compact and "self-seal" over time as the residual bitumen in the material is activated by traffic and heat. After several months of use and exposure to summer heat, a well-compacted millings surface becomes semi-rigid and sheds water more effectively. Applying a light coat of tack coat or cutback bitumen after final compaction can accelerate this hardening process for high-traffic areas.</p></div>
+<div class="question-answer"><p>Yes. Asphalt millings compact and "self-seal" over time as the residual bitumen in the material is activated by traffic and heat. After several months of use and exposure to summer heat, a well-compacted millings surface becomes semi-rigid and sheds water more effectively. Any surface treatment over millings should follow your project specification and the product manufacturer guidance.</p></div>
 </details>
 <details class="question">
 <summary>How deep should asphalt millings be compacted for a driveway? </summary>
@@ -1334,6 +1342,10 @@
       }
       if (resArea) resArea.textContent = isImperial ? (area * 10.7639).toFixed(2) + ' sq ft' : area.toFixed(2) + ' m²';
       if (resVolume) resVolume.textContent = isImperial ? (vol * 1.30795).toFixed(3) + ' cu yd' : vol.toFixed(3) + ' m³';
+      var looseEl=document.getElementById('resLooseVolume'); var looseD=parseFloat((document.getElementById('looseDensity')||{}).value)||1600;
+      var basis=(document.getElementById('densityBasis')||{}).value||'compacted';
+      var looseVol=looseD>0?massKg/looseD:0;
+      if(looseEl) looseEl.textContent='Loose volume to order: '+(isImperial?(looseVol*1.30795).toFixed(2)+' cu yd':looseVol.toFixed(2)+' m³')+' (basis: '+basis+')';
       if (resBitumen) resBitumen.textContent = bitDisplay.toFixed(2) + ' ' + unitLabel;
       if (resBitumenSub) resBitumenSub.textContent = 'Typically 5–7% of mix mass (Assuming ' + bitPct.toFixed(1) + '%)';
       if (resAggregate) resAggregate.textContent = aggDisplay.toFixed(2) + ' ' + unitLabel;
@@ -1516,6 +1528,12 @@
 <!-- SEO-RECOVERY:millings-answer -->
 <!-- /SEO-RECOVERY:millings-answer -->
 <section class="section section-alt seo-answer" id="millings-answer"><div class="container container-sm"><h2 style="color:var(--text)">Asphalt millings coverage: match density to condition</h2><p>At an illustrative 125 lb/ft³, one US short ton of millings covers 48 ft² at 4 inches. That value applies only when your density and depth describe the same material condition. Use the supplier's loose density with loose volume, or compacted density with finished layer volume.</p><p>The <a href="/blog/asphalt-millings-calculator-guide/">millings coverage guide</a> provides a depth table, a 720 ft² driveway example and delivery checks. For mass-to-volume conversion use the <a href="/blog/tons-of-asphalt-per-cubic-yard/">cubic yards to tons guide</a>. No universal compaction factor or local material price is assumed.</p></div></section><div class="container container-sm"><p><em>Last updated December 2026. Core formula: tonnes = length × width × compacted thickness × density ÷ 1,000. Default densities and binder contents follow published mix-design practice (Asphalt Institute MS-2; density testing per ASTM D2726 / AASHTO T166). Confirm against your project specification before ordering.</em></p></div>
+<section data-assumptions-box><h2>Assumptions &amp; sources</h2><p>Mass = compacted length × width × compacted thickness × compacted density. Loose volume = mass ÷ loose density. Density defaults are illustrative — enter supplier/project values.</p><p>Checked December 2026. Limitation: planning estimate only — confirm density, rates and prices against your project specification, mix design and supplier before ordering.</p></section>
+<nav aria-label="Related clusters" data-cluster-links><h2>Related tools &amp; guides</h2>
+<p><strong>Quantity:</strong> <a href="/calculators/asphalt-tonnage-calculator/">tonnage</a> · <a href="/calculators/square-feet-to-tons-calculator/">sq ft to tons</a> · <a href="/calculators/asphalt-millings-calculator/">millings</a> · <a href="/calculators/road-boq-calculator/">road BOQ</a> · <a href="/calculators/bitumen-drum-calculator/">drums</a></p>
+<p><strong>Sprays:</strong> <a href="/calculators/tack-coat-calculator/">tack coat</a> · <a href="/calculators/prime-coat-calculator/">prime coat</a> · <a href="/calculators/chip-seal-calculator/">chip seal</a> · <a href="/calculators/sealcoat-calculator/">sealcoat</a></p>
+<p><strong>Properties:</strong> <a href="/blog/what-is-bitumen/">what is bitumen</a> · <a href="/blog/bitumen-vs-asphalt/">bitumen vs asphalt</a> · <a href="/blog/bitumen-density-chart/">density chart</a> · <a href="/blog/vg-30-bitumen/">grades</a> · <a href="/blog/bitumen-paint/">bitumen paint</a></p>
+<p><strong>Testing:</strong> <a href="/blog/marshall-test/">Marshall test</a> · <a href="/blog/penetration-test-bitumen/">penetration test</a> · <a href="/blog/cutback-bitumen/">cutback bitumen</a></p></nav>
 </main>
 
 <!-- SHARED FOOTER -->
@@ -1529,5 +1547,13 @@
 
 <script src="/js/app.min.js?v=20261209b"></script>
 
+<script>/* GA4 calculator events (tool_path only, no input values) */
+(function(){var started=false;function ev(n,x){if(window.gtag)gtag('event',n,Object.assign({tool_path:location.pathname},x||{}));}
+document.addEventListener('input',function(e){if(!started&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;ev('calculator_start');}},true);
+document.addEventListener('click',function(e){var t=e.target.closest('button,a');if(!t)return;var s=(t.textContent||'').toLowerCase();
+if(/calculat|convert|estimate/.test(s))ev('calculator_complete');
+if(/copy/.test(s))ev('result_copy');
+if(t.tagName==='A'&&t.hostname===location.hostname&&t.pathname!==location.pathname)ev('internal_cta_click',{destination_path:t.pathname});},true);})();
+</script>
 </body>
 </html>
