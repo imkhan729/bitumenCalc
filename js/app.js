@@ -1145,3 +1145,9 @@ if (document.readyState === 'loading') {
   var run = function () { if (window.__bcFaqInit) return; window.__bcFaqInit = true; initFAQ(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* Scroll-to-top init, 2026-12-21: same dropped-call bug as initFAQ. */
+(function () {
+  var run = function () { if (window.__bcScrollInit) return; window.__bcScrollInit = true; initScrollTop(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
