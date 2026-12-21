@@ -8233,3 +8233,17 @@ input[type="number"], input[type="text"], select {
   .table-responsive-wrapper,
   .reference-scroll { max-width: 100%; }
 }
+
+/* Professional justified body text 2026-12-21 (user request).
+   Justify long-form paragraphs only; hero, cards, labels and buttons keep
+   their own alignment. Hyphenation avoids wide word gaps on mobile. */
+.article-content-body p,
+.article-lead,
+.container-reading p,
+.faq-a p {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
