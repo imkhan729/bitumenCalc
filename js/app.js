@@ -1138,3 +1138,10 @@ if (document.readyState === 'loading') {
 } else {
   initCalculator();
 }
+
+/* FAQ accordion init, 2026-12-21: the DOMContentLoaded call to initFAQ()
+   was dropped in the 41d96e2 redesign, so .faq-item answers could not be opened. */
+(function () {
+  var run = function () { if (window.__bcFaqInit) return; window.__bcFaqInit = true; initFAQ(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

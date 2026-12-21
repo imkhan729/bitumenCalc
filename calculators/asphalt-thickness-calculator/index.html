@@ -18,8 +18,8 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#f59e0b" name="msapplication-TileColor"/>
 <meta content="#f59e0b" name="theme-color"/>
-<title>Asphalt Thickness Calculator — Pavement Design Depth</title>
-<meta content="Calculate required asphalt pavement thickness based on traffic load and subgrade. Determine pavement design depth for roads, driveways, and car parks." name="description"/>
+<title>Asphalt Thickness Calculator — Depth from Tons &amp; Area</title>
+<meta content="Free asphalt thickness calculator: find the compacted depth a tonnage covers, or tonnes for a set depth. Example: 10 t over 100 m² at 2,350 kg/m³ = 42.6 mm." name="description"/>
 <meta content="BitumenCalc" name="author"/>
 <link href="https://www.bitumencalc.com/calculators/asphalt-thickness-calculator/" rel="canonical"/>
 <link href="https://www.bitumencalc.com/calculators/asphalt-thickness-calculator/" hreflang="en" rel="alternate"/>
@@ -29,8 +29,8 @@
 <meta content="website" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://www.bitumencalc.com/calculators/asphalt-thickness-calculator/" property="og:url"/>
-<meta content="Asphalt Thickness Calculator — Pavement Design Depth" property="og:title"/>
-<meta content="Calculate required asphalt pavement thickness based on traffic load and subgrade. Determine pavement design depth for roads, driveways, and car parks." property="og:description"/>
+<meta content="Asphalt Thickness Calculator — Depth from Tons &amp; Area" property="og:title"/>
+<meta content="Free asphalt thickness calculator: find the compacted depth a tonnage covers, or tonnes for a set depth. Example: 10 t over 100 m² at 2,350 kg/m³ = 42.6 mm." property="og:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="675" property="og:image:height"/>
@@ -39,8 +39,8 @@
 <!-- Twitter Card -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@BitumenCalc" name="twitter:creator"/>
-<meta content="Asphalt Thickness Calculator — Pavement Design Depth" name="twitter:title"/>
-<meta content="Calculate required asphalt pavement thickness based on traffic load and subgrade. Determine pavement design depth for roads, driveways, and car parks." name="twitter:description"/>
+<meta content="Asphalt Thickness Calculator — Depth from Tons &amp; Area" name="twitter:title"/>
+<meta content="Free asphalt thickness calculator: find the compacted depth a tonnage covers, or tonnes for a set depth. Example: 10 t over 100 m² at 2,350 kg/m³ = 42.6 mm." name="twitter:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" name="twitter:image"/>
 <meta content="BitumenCalc tool and guide preview image" name="twitter:image:alt"/>
 <!-- Schema: BreadcrumbList -->
@@ -161,7 +161,7 @@
 }
 </script>
 
-<link as="script" href="/js/app.min.js?v=20261209b" rel="preload"/>
+<link as="script" href="/js/app.min.js?v=20261221" rel="preload"/>
 
 
 
@@ -225,7 +225,7 @@
 
 
 
-<link rel="stylesheet" href="/css/site.min.css?v=20261209d">
+<link rel="stylesheet" href="/css/site.min.css?v=20261221">
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
@@ -258,7 +258,7 @@
       <h1 class="article-title">Asphalt Thickness Calculator</h1>
 
       <p class="article-lead">
-        Calculate required asphalt layer thickness from known weight/tonnage and area, or calculate forward from dimensions to weight.
+        Find the compacted asphalt depth a known tonnage will cover, or calculate forward from dimensions and thickness to tonnes. Example: <strong>10 tonnes spread over 100 m² at 2,350 kg/m³ gives 42.6 mm</strong> average compacted thickness. Need recommended depths for a driveway, parking lot or road instead? See the <a href="/blog/asphalt-thickness-guide/">asphalt thickness guide: how thick asphalt should be</a>.
       </p>
 
       <div class="article-meta-badges">
@@ -311,7 +311,7 @@
                 <label for="revWeight">Total Weight Delivered</label>
                 <div class="input-row">
                   <input id="revWeight" inputmode="decimal" min="0" placeholder="e.g. 50" step="any" type="number"/>
-                  <select id="revWeightUnit" style="width:130px;">
+                  <select aria-label="Weight unit" id="revWeightUnit" style="width:130px;">
                     <option selected="" value="t">metric tonnes</option>
                     <option value="st">short tons</option>
                     <option value="kg">kg</option>
@@ -326,7 +326,7 @@
                 <label for="revArea">Total Area Covered</label>
                 <div class="input-row">
                   <input id="revArea" inputmode="decimal" min="0" placeholder="e.g. 500" step="any" type="number"/>
-                  <select id="revAreaUnit" style="width:100px;">
+                  <select aria-label="Area unit" id="revAreaUnit" style="width:100px;">
                     <option selected="" value="m2">m²</option>
                     <option value="sqft">sq ft</option>
                     <option value="sqyd">sq yd</option>
@@ -1220,7 +1220,7 @@
       </div></div></div></footer>
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop">↑</button>
 <script defer="" src="/js/product.js?v=20261209c"></script>
-<script src="/js/app.min.js?v=20261209b"></script>
+<script src="/js/app.min.js?v=20261221"></script>
 <script>
 
   function calcReverse() {

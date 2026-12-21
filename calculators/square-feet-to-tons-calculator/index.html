@@ -147,7 +147,7 @@
 
 
 
-<link rel="stylesheet" href="/css/site.min.css?v=20261209d">
+<link rel="stylesheet" href="/css/site.min.css?v=20261221">
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
@@ -226,8 +226,8 @@
             <div class="field">
               <label for="length">Length</label>
               <div class="input-row">
-                <input type="number" id="length" placeholder="e.g. 50" min="0" step="any" />
-                <select id="lengthUnit" style="width:90px;">
+                <input inputmode="decimal" type="number" id="length" placeholder="e.g. 50" min="0" step="any" />
+                <select aria-label="Length unit" id="lengthUnit" style="width:90px;">
                   <option value="ft" selected>ft</option>
                   <option value="m">m</option>
                   <option value="km">km</option>
@@ -237,8 +237,8 @@
             <div class="field">
               <label for="width">Width</label>
               <div class="input-row">
-                <input type="number" id="width" placeholder="e.g. 20" min="0" step="any" />
-                <select id="widthUnit" style="width:90px;">
+                <input inputmode="decimal" type="number" id="width" placeholder="e.g. 20" min="0" step="any" />
+                <select aria-label="Width unit" id="widthUnit" style="width:90px;">
                   <option value="ft" selected>ft</option>
                   <option value="m">m</option>
                 </select>
@@ -247,8 +247,8 @@
             <div class="field">
               <label for="thickness">Thickness</label>
               <div class="input-row">
-                <input type="number" id="thickness" placeholder="e.g. 2" min="0" step="any" />
-                <select id="thicknessUnit" style="width:90px;">
+                <input inputmode="decimal" type="number" id="thickness" placeholder="e.g. 2" min="0" step="any" />
+                <select aria-label="Thickness unit" id="thicknessUnit" style="width:90px;">
                   <option value="in" selected>in</option>
                   <option value="mm">mm</option>
                   <option value="cm">cm</option>
@@ -271,13 +271,13 @@
             </div>
             <div class="field">
               <label for="bitumenContent">Bitumen Content (%)</label>
-              <input type="number" id="bitumenContent" value="5.5" min="1" max="15" step="0.1" />
+              <input inputmode="decimal" type="number" id="bitumenContent" value="5.5" min="1" max="15" step="0.1" />
             </div>
             <div class="field">
               <label for="density">Mix Density</label>
               <div class="input-row">
-                <input type="number" id="density" value="2320" min="1000" max="3000" step="10" />
-                <select id="densityUnit" style="width:110px;">
+                <input inputmode="decimal" type="number" id="density" value="2320" min="1000" max="3000" step="10" />
+                <select aria-label="Density unit" id="densityUnit" style="width:110px;">
                   <option value="kg/m3" selected>kg/m³</option>
                   <option value="t/m3">t/m³</option>
                 </select>
@@ -291,8 +291,8 @@
             <div class="field">
               <label for="price">Price per Tonne</label>
               <div class="input-row">
-                <input type="number" id="price" placeholder="e.g. 150" min="0" step="any" />
-                <select id="currency" style="width:90px;">
+                <input inputmode="decimal" type="number" id="price" placeholder="e.g. 150" min="0" step="any" />
+                <select aria-label="Currency" id="currency" style="width:90px;">
                   <option value="USD" selected>USD</option>
                   <option value="AUD">AUD</option>
                   <option value="CAD">CAD</option>
@@ -504,7 +504,7 @@
       <div class="step-card">
         <div class="step-num">2</div>
         <h3>Specify Compacted Thickness in Inches</h3>
-        <p>Enter the finished compacted depth in inches. Residential driveways typically require 2–3 inches of asphalt; commercial driveways and parking lots need 3–4 inches; roads and heavy-duty areas may need 4–8 inches total in multiple lifts. Use the compacted thickness, not the loose mat thickness.</p>
+        <p>Enter the finished compacted depth in inches. Residential driveways typically require 2–3 inches of asphalt; commercial driveways and parking lots need 3–4 inches (the <a href="/calculators/parking-lot-asphalt-calculator/">parking lot asphalt calculator</a> adds truckloads and cost); roads and heavy-duty areas may need 4–8 inches total in multiple lifts. Use the compacted thickness, not the loose mat thickness.</p>
       </div>
       <div class="step-card">
         <div class="step-num">3</div>
@@ -589,7 +589,7 @@
     </section>
 <section data-assumptions-box><h2>Assumptions &amp; sources</h2><p>Short tons = sq ft × thickness (in) ÷ 12 × density (lb/ft³) ÷ 2,000. 145 lb/ft³ default is illustrative for dense HMA — enter plant mix density.</p><p>Checked December 2026. Limitation: planning estimate only — confirm density, rates and prices against your project specification, mix design and supplier before ordering.</p></section>
 <nav aria-label="Related clusters" data-cluster-links><h2>Related tools &amp; guides</h2>
-<p><strong>Quantity:</strong> <a href="/calculators/asphalt-tonnage-calculator/">tonnage</a> · <a href="/calculators/square-feet-to-tons-calculator/">sq ft to tons</a> · <a href="/calculators/asphalt-millings-calculator/">millings</a> · <a href="/calculators/road-boq-calculator/">road BOQ</a> · <a href="/calculators/bitumen-drum-calculator/">drums</a></p>
+<p><strong>Quantity:</strong> <a href="/calculators/asphalt-tonnage-calculator/">tonnage</a> · <a href="/calculators/square-feet-to-tons-calculator/">sq ft to tons</a> · <a href="/calculators/asphalt-millings-calculator/">millings</a> · <a href="/calculators/road-boq-calculator/">road BOQ</a> · <a href="/calculators/bitumen-drum-calculator/">drums</a> · <a href="/calculators/parking-lot-asphalt-calculator/">parking lot</a> · <a href="/blog/how-much-does-asphalt-weigh/">asphalt weight</a></p>
 <p><strong>Sprays:</strong> <a href="/calculators/tack-coat-calculator/">tack coat</a> · <a href="/calculators/prime-coat-calculator/">prime coat</a> · <a href="/calculators/chip-seal-calculator/">chip seal</a> · <a href="/calculators/sealcoat-calculator/">sealcoat</a></p>
 <p><strong>Properties:</strong> <a href="/blog/what-is-bitumen/">what is bitumen</a> · <a href="/blog/bitumen-vs-asphalt/">bitumen vs asphalt</a> · <a href="/blog/bitumen-density-chart/">density chart</a> · <a href="/blog/vg-30-bitumen/">grades</a> · <a href="/blog/bitumen-paint/">bitumen paint</a></p>
 <p><strong>Testing:</strong> <a href="/blog/marshall-test/">Marshall test</a> · <a href="/blog/penetration-test-bitumen/">penetration test</a> · <a href="/blog/cutback-bitumen/">cutback bitumen</a></p></nav>
@@ -657,7 +657,7 @@
 
 <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 <script defer="" src="/js/product.js?v=20261209c"></script>
-<script src="/js/app.min.js?v=20261209b"></script>
+<script src="/js/app.min.js?v=20261221"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (window.BitCalc) {

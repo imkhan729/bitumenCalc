@@ -17,8 +17,8 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#f59e0b" name="msapplication-TileColor"/>
 <meta content="#f59e0b" name="theme-color"/>
-<title>Road Asphalt Calculator — Cost per km &amp; Tonnage</title>
-<meta content="Asphalt road cost per km: 1 km × 7.3 m at 50 mm = 858 tonnes, about $128,700 material at $150/t. Free road tonnage and cost calculator by lane and layer." name="description"/>
+<title>Road Asphalt Calculator — Tonnes &amp; Cost per km (Free)</title>
+<meta content="How much asphalt for 1 km of road? 7.3 m wide at 50 mm = 858 t, about $128,700 at $150/t. Free road calculator by lanes, shoulders and layers. No signup." name="description"/>
 <meta content="BitumenCalc" name="author"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://www.bitumencalc.com/calculators/road-asphalt-calculator/" rel="canonical"/>
@@ -28,8 +28,8 @@
 <meta content="website" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://www.bitumencalc.com/calculators/road-asphalt-calculator/" property="og:url"/>
-<meta content="Road Asphalt Calculator — Cost per km &amp; Tonnage" property="og:title"/>
-<meta content="Asphalt road cost per km: 1 km × 7.3 m at 50 mm = 858 tonnes, about $128,700 material at $150/t. Free road tonnage and cost calculator by lane and layer." property="og:description"/>
+<meta content="Road Asphalt Calculator — Tonnes &amp; Cost per km (Free)" property="og:title"/>
+<meta content="How much asphalt for 1 km of road? 7.3 m wide at 50 mm = 858 t, about $128,700 at $150/t. Free road calculator by lanes, shoulders and layers. No signup." property="og:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="675" property="og:image:height"/>
@@ -38,8 +38,8 @@
 <!-- Twitter Card -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@BitumenCalc" name="twitter:creator"/>
-<meta content="Road Asphalt Calculator — Cost per km &amp; Tonnage" name="twitter:title"/>
-<meta content="Asphalt road cost per km: 1 km × 7.3 m at 50 mm = 858 tonnes, about $128,700 material at $150/t. Free road tonnage and cost calculator by lane and layer." name="twitter:description"/>
+<meta content="Road Asphalt Calculator — Tonnes &amp; Cost per km (Free)" name="twitter:title"/>
+<meta content="How much asphalt for 1 km of road? 7.3 m wide at 50 mm = 858 t, about $128,700 at $150/t. Free road calculator by lanes, shoulders and layers. No signup." name="twitter:description"/>
 <meta content="https://www.bitumencalc.com/assets/hero-road.webp" name="twitter:image"/>
 <meta content="BitumenCalc tool and guide preview image" name="twitter:image:alt"/>
 <!-- Schema: BreadcrumbList -->
@@ -174,7 +174,7 @@
 }
 </script>
 
-<link as="script" href="/js/app.min.js?v=20261209b" rel="preload"/>
+<link as="script" href="/js/app.min.js?v=20261221" rel="preload"/>
 <script defer="" src="/js/product.js?v=20261209c"></script>
 
 
@@ -238,7 +238,7 @@
 
 
 
-<link rel="stylesheet" href="/css/site.min.css?v=20261209d">
+<link rel="stylesheet" href="/css/site.min.css?v=20261221">
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
@@ -448,6 +448,7 @@
                 <label for="includeBinder" style="font-size:0.875rem; font-weight:600; cursor:pointer;">Include Binder Course</label>
               </div>
               <div id="binderField">
+                <label for="binderThick" class="calc-field-label">Binder course thickness (mm)</label>
                 <input id="binderThick" inputmode="decimal" max="300" min="0" step="5" type="number" value="75" class="calc-clean-input" />
                 <span class="calc-sublabel">Typically 60–90 mm (intermediate load layer)</span>
               </div>
@@ -459,6 +460,7 @@
                 <label for="includeBase" style="font-size:0.875rem; font-weight:600; cursor:pointer;">Include Asphalt Base Course</label>
               </div>
               <div id="baseField">
+                <label for="baseThick" class="calc-field-label">Base course thickness (mm)</label>
                 <input id="baseThick" inputmode="decimal" max="400" min="0" step="5" type="number" value="100" class="calc-clean-input" />
                 <span class="calc-sublabel">Typically 80–150 mm (heavy structural layer)</span>
               </div>
@@ -1042,7 +1044,7 @@
 </section>
 <!-- FOOTER -->
 <button aria-label="Scroll to top" class="scroll-top" id="scrollTop">↑</button>
-<script src="/js/app.min.js?v=20261209b"></script>
+<script src="/js/app.min.js?v=20261221"></script>
 <script>
 function toggleShoulders() {
   const chk = document.getElementById('includeShoulders');

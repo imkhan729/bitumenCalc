@@ -181,7 +181,7 @@
 
 
 
-<link rel="stylesheet" href="/css/site.min.css?v=20261209d">
+<link rel="stylesheet" href="/css/site.min.css?v=20261221">
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
@@ -261,8 +261,8 @@
                             <div class="field">
                                 <label for="length">Length</label>
                                 <div class="input-row">
-                                    <input type="number" id="length" placeholder="e.g. 50" min="0" step="any" />
-                                    <select id="lengthUnit" style="width:90px;">
+                                    <input inputmode="decimal" type="number" id="length" placeholder="e.g. 50" min="0" step="any" />
+                                    <select aria-label="Length unit" id="lengthUnit" style="width:90px;">
                   <option value="m" selected>m</option>
                   <option value="km">km</option>
                   <option value="ft">ft</option>
@@ -272,8 +272,8 @@
                             <div class="field">
                                 <label for="width">Width</label>
                                 <div class="input-row">
-                                    <input type="number" id="width" placeholder="e.g. 10" min="0" step="any" />
-                                    <select id="widthUnit" style="width:90px;">
+                                    <input inputmode="decimal" type="number" id="width" placeholder="e.g. 10" min="0" step="any" />
+                                    <select aria-label="Width unit" id="widthUnit" style="width:90px;">
                   <option value="m" selected>m</option>
                   <option value="ft">ft</option>
                 </select>
@@ -282,8 +282,8 @@
                             <div class="field">
                                 <label for="thickness">Thickness</label>
                                 <div class="input-row">
-                                    <input type="number" id="thickness" placeholder="e.g. 50" min="0" step="any" />
-                                    <select id="thicknessUnit" style="width:90px;">
+                                    <input inputmode="decimal" type="number" id="thickness" placeholder="e.g. 50" min="0" step="any" />
+                                    <select aria-label="Thickness unit" id="thicknessUnit" style="width:90px;">
                   <option value="mm" selected>mm</option>
                   <option value="cm">cm</option>
                   <option value="in">in</option>
@@ -307,14 +307,14 @@
                             </div>
                             <div class="field">
                                 <label for="bitumenContent">Bitumen Content (%)</label>
-                                <input type="number" id="bitumenContent" value="5.5" min="1" max="15" step="0.1" />
+                                <input inputmode="decimal" type="number" id="bitumenContent" value="5.5" min="1" max="15" step="0.1" />
                                 <div class="field-hint">Dense AC typical: 5.0–6.0%</div>
                             </div>
                             <div class="field">
                                 <label for="density">Mix Density</label>
                                 <div class="input-row">
-                                    <input type="number" id="density" value="2350" min="1000" max="3000" step="10" />
-                                    <select id="densityUnit" style="width:110px;">
+                                    <input inputmode="decimal" type="number" id="density" value="2350" min="1000" max="3000" step="10" />
+                                    <select aria-label="Density unit" id="densityUnit" style="width:110px;">
                   <option value="kg/m3" selected>kg/m³</option>
                   <option value="t/m3">t/m³</option>
                 </select>
@@ -328,8 +328,8 @@
                             <div class="field">
                                 <label for="price">Price per Tonne</label>
                                 <div class="input-row">
-                                    <input type="number" id="price" placeholder="e.g. 200" min="0" step="any" />
-                                    <select id="currency" style="width:90px;">
+                                    <input inputmode="decimal" type="number" id="price" placeholder="e.g. 200" min="0" step="any" />
+                                    <select aria-label="Currency" id="currency" style="width:90px;">
                   <option value="USD">USD</option>
                   <option value="AUD" selected>AUD</option>
                   <option value="EUR">EUR</option>
@@ -516,7 +516,7 @@
                     <h3>Separate Bitumen &amp; Aggregate</h3>
                     <p>Apply the mix binder content percentage to the total weight. At 5.5% binder: 376 × 0.055 = <strong>20.7 t bitumen</strong> and 376 × 0.945 = <strong>355.3 t aggregate</strong>. For international projects, cross-reference with the
                         <a
-                            href="/calculators/australia-bitumen-calculator/">Australia</a> or <a href="/calculators/new-zealand-bitumen-calculator/">New Zealand Calculator</a> for region-specific mix density defaults.</p>
+                            href="/calculators/australia-bitumen-calculator/">Australia</a> or <a href="/calculators/new-zealand-bitumen-calculator/">New Zealand Calculator</a> for region-specific mix density defaults. Typical percentages by mix type are listed in the <a href="/blog/bitumen-content-asphalt-guide/">bitumen content in asphalt guide</a>.</p>
                 </div>
             </div>
             <div class="info-box" style="margin-top:2rem;">
@@ -782,7 +782,7 @@
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
     <script defer="" src="/js/product.js?v=20261209c"></script>
-<script src="/js/app.min.js?v=20261209b"></script>
+<script src="/js/app.min.js?v=20261221"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (window.BitCalc) {

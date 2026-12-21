@@ -8149,3 +8149,87 @@ input[type="number"], input[type="text"], select {
   color: #fff;
   border-bottom: 2px solid var(--rf-gold, #f59e0b);
 }
+
+/* Mobile calculator UX pass 2026-12-21.
+   Goal: every calculator usable on a ~390px phone without zooming.
+   - form controls >= 16px (stops iOS Safari focus auto-zoom)
+   - tap targets >= 44px (presets, unit/mode tabs, secondary buttons)
+   - primary Calculate button full width on phones
+   - mode tabs and cost badge wrap instead of overflowing the page
+   - unit selects no longer truncate their option text
+   Touch rules are scoped to small/coarse-pointer screens so desktop is unchanged.
+   The legend colour fix applies everywhere (text was white on a white card). */
+.results-hud-card .breakdown-legend .legend-item,
+.results-hud-card .breakdown-legend .legend-item span { color: #334155; }
+
+@media (max-width: 1024px), (pointer: coarse) {
+  main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),
+  main select,
+  main textarea,
+  .calc-field-control-row input.input-measure,
+  .calc-field-control-row select.select-unit,
+  .calc-clean-input,
+  .calc-full-select,
+  .calc-inputs input,
+  .calc-inputs select,
+  .calc-inputs select:not(.unit-select) { font-size: 16px !important; }
+
+  .preset-btn,
+  .unit-toggle-btn,
+  .calc-mode-btn,
+  .calc-tab,
+  .table-tab,
+  .process-step-chip,
+  .calc-btn-reset,
+  .reset-btn,
+  .btn-hud-secondary,
+  .btn-hud-dark,
+  .estimate-tools button { min-height: 44px; }
+  .estimate-tools button[data-system],
+  .estimate-tools button[data-example] { min-height: 44px !important; }
+  .preset-btn { padding: 10px 16px; font-size: 14px; }
+  .presets-row { flex-wrap: wrap; gap: 8px; }
+  .presets-row > .preset-btn { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  /* Mode tabs: wrap into two columns instead of pushing the page sideways */
+  .calc-top-bar,
+  .calc-top-bar-left { width: 100%; max-width: 100%; }
+  .calc-mode-tabs { display: flex; flex-wrap: wrap; width: 100%; max-width: 100%; }
+  .calc-mode-tabs > .calc-mode-btn { flex: 1 1 calc(50% - 4px); min-width: 0; justify-content: center; text-align: center; }
+  .calc-tabs { flex-wrap: wrap; }
+  .calc-tabs > .calc-tab { flex: 1 1 auto; }
+
+  /* Unit selects: size to their content (capped) so "Square metres" etc. are readable */
+  .calc-field-control-row select.select-unit {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 84px !important;
+    max-width: 48% !important;
+  }
+
+  /* Primary action: full width, large, Reset underneath */
+  .calc-submit-row { flex-direction: column; gap: 10px; }
+  .calc-submit-row > .calc-btn-primary,
+  .calc-submit-row > .calc-btn-reset { width: 100%; flex: 0 0 auto; }
+  .calc-btn-primary { min-height: 52px; font-size: 16px; }
+  .calc-inputs > .btn-primary,
+  .calc-inputs .btn.btn-primary,
+  .calc-btn { width: 100%; justify-content: center; }
+
+  /* Cost result: badge drops under the number instead of overlapping it */
+  .hud-cost-panel { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+  .hud-cost-panel > div { min-width: 0; max-width: 100%; }
+  .hud-cost-amount { overflow-wrap: anywhere; }
+  .hud-cost-badge { display: inline-block; }
+
+  /* Readable result + hint text */
+  .field-hint,
+  .calc-field-sub { font-size: 13px !important; line-height: 1.45; }
+  #bcResult { font-size: 1.125rem !important; overflow-wrap: anywhere; }
+
+  /* Tables scroll inside their wrapper, never the page */
+  .table-responsive-wrapper,
+  .reference-scroll { max-width: 100%; }
+}
